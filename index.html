@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://0.peerjs.com wss://0.peerjs.com https://global.relay.metered.ca; frame-ancestors 'none';">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta name="referrer" content="no-referrer">
+<title>لُغَتِي — Dilim</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.4.7/peerjs.min.js" integrity="sha512-8oSAgWpxRkzR2BuP5rZQlWuqFxSYKaIqm/7iHMVhbxHVV9bNdvHInkHUlsBFGF8Dj6PVBiJ7y4B6LjrXAkTA==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+/* ── LIGHT MODE (default) ── */
+:root{
+  --gold:#D4880A;--gold-lt:#F5A623;--gold-bg:#FFF8EC;
+  --bg-page:#F0F4F9;--bg-card:#FFFFFF;--bg-card2:#F7F9FC;
+  --bg-header:#FFFFFF;
+  --border:#D8E2EE;--border2:#C5D3E3;
+  --text:#1E2A3A;--text2:#4A6080;--text3:#8FA0B4;
+  --green:#16A34A;--green-bg:#F0FDF4;--green-lt:#86EFAC;
+  --red:#DC2626;--red-bg:#FEF2F2;
+  --blue:#2563EB;--blue-bg:#EFF6FF;
+  --orange:#EA580C;--purple:#7C3AED;--purple-bg:#F5F3FF;
+  --accent:#0EA5E9;--accent-bg:#F0F9FF;
+  --radius:12px;
+  --shadow:0 2px 12px rgba(30,42,58,.08);
+  --shadow-md:0 4px 24px rgba(30,42,58,.12);
+  /* legacy aliases */
+  --darker:var(--bg-page);--dark:var(--bg-card);--card:var(--bg-card);--card2:var(--bg-card2);
+}
+/* ── DARK MODE ── */
+[data-theme="dark"]{
+  --gold:#F5A623;--gold-lt:#FBBF24;--gold-bg:#292000;
+  --bg-page:#0D1117;--bg-card:#161B22;--bg-card2:#1C2333;
+  --bg-header:#161B22;
+  --border:#2D3748;--border2:#3D4F65;
+  --text:#E6EDF3;--text2:#8B949E;--text3:#484F58;
+  --green:#3FB950;--green-bg:#0D2A0F;--green-lt:#2EA043;
+  --red:#F85149;--red-bg:#2D0A0A;
+  --blue:#58A6FF;--blue-bg:#0D1F38;
+  --orange:#FFA657;--purple:#C084FC;--purple-bg:#1E1030;
+  --accent:#38BDF8;--accent-bg:#0C1F2E;
+  --shadow:0 2px 12px rgba(0,0,0,.3);
+  --shadow-md:0 4px 24px rgba(0,0,0,.5);
+  --darker:var(--bg-page);--dark:var(--bg-card);--card:var(--bg-card);--card2:var(--bg-card2);
+}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg-page);color:var(--text);direction:rtl;min-height:100vh;transition:background .25s,color .25s}
+#app{max-width:520px;margin:0 auto;background:var(--bg-page);min-height:100vh;position:relative}
+.tr{font-size:10px;color:var(--text3);font-style:italic;direction:ltr;text-align:right;margin-top:2px}
+.bg{background:var(--bg-card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.bgold{background:linear-gradient(135deg,var(--gold-lt),var(--gold));color:#fff;border:none;border-radius:var(--radius);padding:13px;font-size:15px;font-weight:700;cursor:pointer;width:100%;font-family:inherit;box-shadow:0 3px 12px rgba(212,136,10,.3);transition:.15s}
+.bgold:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(212,136,10,.4)}
+.bgold:active{opacity:.9;transform:translateY(0)}
+.bdark{background:var(--bg-card);color:var(--text);border:1.5px solid var(--border);border-radius:var(--radius);padding:11px;font-size:14px;cursor:pointer;width:100%;font-family:inherit;transition:.15s}
+.bdark:hover{border-color:var(--border2);background:var(--bg-card2)}
+.bgreen{background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;border:none;border-radius:var(--radius);padding:11px;font-size:14px;font-weight:700;cursor:pointer;width:100%;font-family:inherit;box-shadow:0 3px 10px rgba(22,163,74,.25)}
+.bred{background:var(--red-bg);color:var(--red);border:1.5px solid #FECACA;border-radius:var(--radius);padding:11px;font-size:14px;cursor:pointer;width:100%;font-family:inherit}
+input,select,textarea{background:var(--bg-card2);border:1.5px solid var(--border);border-radius:9px;padding:10px 13px;color:var(--text);font-size:14px;font-family:inherit;direction:rtl;outline:none;width:100%;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold-lt);background:var(--bg-card);box-shadow:0 0 0 3px rgba(245,166,35,.12)}
+select option{background:var(--card)}
+textarea{resize:vertical;min-height:80px;line-height:1.7}
+.opt{background:var(--bg-card);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--text);cursor:pointer;text-align:right;font-family:inherit;width:100%;display:block;margin-bottom:8px;transition:.15s;box-shadow:var(--shadow)}
+.opt:hover,.opt:active{border-color:var(--gold-lt);background:var(--gold-bg)}
+.cat-chip{border-radius:10px;padding:10px 7px;cursor:pointer;text-align:center;border:1.5px solid var(--border);background:var(--bg-card);user-select:none;transition:.15s;box-shadow:var(--shadow)}
+.cat-chip:hover{border-color:var(--gold-lt);transform:translateY(-2px)}
+.cat-chip.sel{border-color:var(--gold);background:var(--gold-bg);box-shadow:0 0 0 2px rgba(212,136,10,.2)}
+.code-box{background:var(--gold-bg);color:var(--gold);border:2px solid var(--gold);border-radius:var(--radius);padding:16px;text-align:center;letter-spacing:8px;font-size:34px;font-weight:700;color:var(--gold);font-family:'Courier New',monospace}
+.modal-bg{position:fixed;inset:0;background:rgba(30,42,58,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal{background:var(--bg-card);border-radius:16px;padding:20px;width:100%;max-width:420px;border:1px solid var(--border);max-height:92vh;overflow-y:auto;box-shadow:var(--shadow-md)}
+/* Answer buttons - Kahoot style */
+.ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ans-btn{border:none;border-radius:14px;padding:20px 10px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;color:#fff;text-align:center;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:.1s;-webkit-tap-highlight-color:transparent}
+.ans-btn:active{transform:scale(.96)}
+.ans-btn .sym{font-size:24px}
+.ans-btn.A{background:#EF4444}
+.ans-btn.B{background:#3B82F6}
+.ans-btn.C{background:#22C55E}
+.ans-btn.D{background:#F59E0B}
+.ans-btn.dim{opacity:.35;transform:scale(.97)}
+.ans-btn.correct{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--green);background:#1E8A4A}
+.ans-btn.wrong{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--red);background:#8A1E1E}
+/* Timer bar */
+.timer-bar{height:7px;background:var(--border);border-radius:100px;overflow:hidden;margin-bottom:14px}
+.timer-fill{height:100%;border-radius:100px;transition:width 1s linear,background .5s}
+/* Podium */
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:14px 0}
+.pod-col{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pod-box{border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff}
+/* Score ring */
+.score-ring{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;border:3px solid}
+/* Animations */
+@keyframes SR{to{transform:rotate(360deg)}}
+#sp{animation:SR 1.2s linear infinite;display:inline-block}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .22s ease}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.su{animation:slideUp .3s ease}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.pulse{animation:pulse .6s ease infinite}
+@keyframes bounceIn{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.bi{animation:bounceIn .5s ease}
+/* Host big screen */
+.host-q{font-size:22px;font-weight:700;line-height:1.7;text-align:center;padding:20px;background:var(--bg-card2);border:1px solid var(--border);border-radius:14px;margin-bottom:14px}
+.host-ans{padding:14px 16px;border-radius:10px;font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+/* Player answered pod */
+.plr-pod{display:flex;align-items:center;gap:8px;background:var(--bg-card);border-radius:9px;padding:9px 12px;margin-bottom:6px}
+/* Live badge */
+.live-badge{background:#EF4444;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px;letter-spacing:.5px;animation:pulse .8s ease infinite}
+
+/* ── PIN LOCK ── */
+#pin-overlay{position:fixed;inset:0;background:linear-gradient(160deg,#0D1117 0%,#1a2744 50%,#0D1117 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;direction:rtl}
+#pin-overlay.hide{animation:pinFadeOut .4s ease forwards}
+@keyframes pinFadeOut{to{opacity:0;transform:scale(1.04);pointer-events:none}}
+.pin-logo{font-size:64px;font-weight:800;background:linear-gradient(135deg,#F5A623,#D4880A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;line-height:1}
+.pin-title{font-size:20px;font-weight:700;color:#E6EDF3;margin-bottom:4px}
+.pin-sub{font-size:13px;color:#8B949E;margin-bottom:32px}
+.pin-dots{display:flex;gap:14px;margin-bottom:28px}
+.pin-dot{width:18px;height:18px;border-radius:50%;border:2px solid #3D4F65;background:transparent;transition:.2s}
+.pin-dot.filled{background:#F5A623;border-color:#F5A623;transform:scale(1.1)}
+.pin-dot.error{background:#F85149;border-color:#F85149;animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.pin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:260px;margin-bottom:16px}
+.pin-key{height:68px;border-radius:14px;background:#161B22;border:1.5px solid #2D3748;color:#E6EDF3;font-size:22px;font-weight:700;cursor:pointer;transition:.15s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;-webkit-tap-highlight-color:transparent;user-select:none}
+.pin-key:active{background:#1C2333;transform:scale(.94);border-color:#F5A623}
+.pin-key .sub{font-size:9px;color:#484F58;letter-spacing:1.5px}
+.pin-key.del{background:transparent;border-color:transparent;font-size:18px}
+.pin-key.del:active{background:#1C2333}
+.pin-err{font-size:13px;color:#F85149;font-weight:600;min-height:20px;margin-top:4px;transition:.2s}
+.pin-hint{font-size:11px;color:#484F58;margin-top:12px;text-align:center;line-height:1.8}
+
+</style>
+</head>
+<body>
+
+<div id="pin-overlay">
+  <div class="pin-logo">ع</div>
+  <div class="pin-title">لُغَتِي</div>
+  <div class="pin-sub">أدخل رمز الدخول</div>
+  <div class="pin-dots" id="pin-dots">
+    <div class="pin-dot" id="pd0"></div>
+    <div class="pin-dot" id="pd1"></div>
+    <div class="pin-dot" id="pd2"></div>
+    <div class="pin-dot" id="pd3"></div>
+  </div>
+  <div class="pin-grid">
+    <button class="pin-key" onclick="pinPress('1')">1</button>
+    <button class="pin-key" onclick="pinPress('2')">2<div class="sub">ABC</div></button>
+    <button class="pin-key" onclick="pinPress('3')">3<div class="sub">DEF</div></button>
+    <button class="pin-key" onclick="pinPress('4')">4<div class="sub">GHI</div></button>
+    <button class="pin-key" onclick="pinPress('5')">5<div class="sub">JKL</div></button>
+    <button class="pin-key" onclick="pinPress('6')">6<div class="sub">MNO</div></button>
+    <button class="pin-key" onclick="pinPress('7')">7<div class="sub">PQRS</div></button>
+    <button class="pin-key" onclick="pinPress('8')">8<div class="sub">TUV</div></button>
+    <button class="pin-key" onclick="pinPress('9')">9<div class="sub">WXYZ</div></button>
+    <button class="pin-key" style="visibility:hidden"></button>
+    <button class="pin-key" onclick="pinPress('0')">0</button>
+    <button class="pin-key del" onclick="pinDel()">⌫</button>
+  </div>
+  <div class="pin-err" id="pin-err"></div>
+  <div class="pin-hint">
+    بعد الدخول يمكنك تغيير الرمز من زر 🔐
+  </div>
+</div>
+
+<div id="app">
+<div id="hdr" style="background:var(--bg-header);border-bottom:1px solid var(--border);box-shadow:var(--shadow);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50">
+  <span id="hs" style="font-size:13px;color:var(--gold);font-weight:700;min-width:70px"></span>
+  <div style="text-align:center">
+    <div style="font-size:18px;font-weight:700;color:var(--gold)">لُغَتِي</div>
+    <div style="font-size:9px;color:var(--text3)">Dilim • Kültür Oyunu</div>
+  </div>
+  <div style="min-width:70px;display:flex;align-items:center;justify-content:flex-end;gap:6px">
+  <span id="hi" style="font-size:11px;color:var(--text3)"></span>
+  <button id="themeBtn" onclick="toggleTheme()" title="تبديل الوضع" style="background:var(--bg-card2);border:1px solid var(--border);border-radius:20px;padding:4px 8px;cursor:pointer;font-size:15px;line-height:1;transition:.2s;color:var(--text2)" aria-label="تبديل المظهر">🌙</button>
+  <button onclick="showChangePinModal()" title="تغيير الرمز" style="background:var(--bg-card2);border:1px solid var(--border);border-radius:20px;padding:4px 8px;cursor:pointer;font-size:15px;line-height:1;transition:.2s;color:var(--text2)" aria-label="تغيير رمز الدخول">🔐</button>
+</div>
+</div>
+<div id="nav" style="display:none;background:var(--bg-header);border-bottom:1px solid var(--border);">
+  <div style="display:flex">
+    <button onclick="GT('solo')" id="nt0" style="flex:1;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--text2);padding:9px 3px;font-size:11px;cursor:pointer;font-family:inherit;line-height:1.4">فردي<div class="tr">Bireysel</div></button>
+    <button onclick="GT('participants')" id="nt1" style="flex:1;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--text2);padding:9px 3px;font-size:11px;cursor:pointer;font-family:inherit;line-height:1.4">المشاركون<div class="tr">Katılımcılar</div></button>
+    <button onclick="GT('groups')" id="nt1b" style="flex:1;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--text2);padding:9px 3px;font-size:11px;cursor:pointer;font-family:inherit;line-height:1.4">مجموعات<div class="tr">Gruplar</div></button>
+    <button onclick="GT('live')" id="nt2" style="flex:1;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--text2);padding:9px 3px;font-size:11px;cursor:pointer;font-family:inherit;line-height:1.4"><span class="live-badge">LIVE</span><br>مباشر<div class="tr">Canlı</div></button>
+  </div>
+</div>
+<div id="ct" style="padding:18px 15px;min-height:calc(100vh - 110px)"></div>
+<div id="mod" style="display:none"></div>
+</div>
+<script>
+// ╔══════════════════════════════════════════════════════════════════╗
+// ║          SECURITY MODULE — لُغَتِي                              ║
+// ║  AES-GCM storage • HMAC message signing • Challenge-Response    ║
+// ╚══════════════════════════════════════════════════════════════════╝
+
+var SEC = (function () {
+  'use strict';
+
+  // ── Helpers ──────────────────────────────────────────────────────
+  function buf2hex(buf) {
+    return Array.from(new Uint8Array(buf))
+      .map(function (b) { return ('00' + b.toString(16)).slice(-2); })
+      .join('');
+  }
+  function hex2buf(hex) {
+    var b = new Uint8Array(hex.length / 2);
+    for (var i = 0; i < hex.length; i += 2)
+      b[i / 2] = parseInt(hex.substr(i, 2), 16);
+    return b.buffer;
+  }
+  function randHex(bytes) {
+    var a = new Uint8Array(bytes);
+    crypto.getRandomValues(a);
+    return buf2hex(a.buffer);
+  }
+  function strToBuf(s) {
+    return new TextEncoder().encode(s);
+  }
+
+  // ── HMAC-SHA256 ───────────────────────────────────────────────────
+  // Returns promise → hex string
+  function hmac(keyHex, message) {
+    return crypto.subtle.importKey(
+      'raw', hex2buf(keyHex),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false, ['sign']
+    ).then(function (k) {
+      return crypto.subtle.sign('HMAC', k, strToBuf(message));
+    }).then(function (sig) {
+      return buf2hex(sig);
+    });
+  }
+
+  // Constant-time hex compare (prevents timing attacks)
+  function secureCompare(a, b) {
+    if (typeof a !== 'string' || typeof b !== 'string') return false;
+    if (a.length !== b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++)
+      diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return diff === 0;
+  }
+
+  // ── AES-GCM key derivation (PBKDF2) ──────────────────────────────
+  // Derives a per-device AES key from a fixed passphrase + device salt
+  var _aesKey = null;
+  var _deviceSalt = null;
+
+  function getDeviceSalt() {
+    var s = localStorage.getItem('_lg_ds');
+    if (!s) { s = randHex(16); localStorage.setItem('_lg_ds', s); }
+    return s;
+  }
+
+  function deriveAESKey() {
+    if (_aesKey) return Promise.resolve(_aesKey);
+    _deviceSalt = _deviceSalt || getDeviceSalt();
+    var pass = strToBuf('lugati-v6-' + _deviceSalt);
+    var salt = strToBuf('lugati-salt-2025');
+    return crypto.subtle.importKey('raw', pass, 'PBKDF2', false, ['deriveKey'])
+      .then(function (baseKey) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: salt, iterations: 100000, hash: 'SHA-256' },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false, ['encrypt', 'decrypt']
+        );
+      }).then(function (k) {
+        _aesKey = k; return k;
+      });
+  }
+
+  // AES-GCM encrypt → returns base64 string
+  function aesEncrypt(plaintext) {
+    var iv = new Uint8Array(12);
+    crypto.getRandomValues(iv);
+    return deriveAESKey().then(function (key) {
+      return crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv: iv },
+        key, strToBuf(JSON.stringify(plaintext))
+      );
+    }).then(function (ct) {
+      var combined = new Uint8Array(12 + ct.byteLength);
+      combined.set(iv, 0);
+      combined.set(new Uint8Array(ct), 12);
+      return btoa(String.fromCharCode.apply(null, combined));
+    });
+  }
+
+  // AES-GCM decrypt → returns parsed object or null
+  function aesDecrypt(b64) {
+    try {
+      var bytes = atob(b64).split('').map(function (c) { return c.charCodeAt(0); });
+      var iv = new Uint8Array(bytes.slice(0, 12));
+      var ct = new Uint8Array(bytes.slice(12));
+      return deriveAESKey().then(function (key) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, ct);
+      }).then(function (plain) {
+        return JSON.parse(new TextDecoder().decode(plain));
+      }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+
+  // ── Session Token (embedded in QR) ───────────────────────────────
+  // 32-byte random token — never transmitted raw over PeerJS
+  // Embedded only in QR URL fragment (never reaches server)
+  function generateSessionToken() { return randHex(32); }
+
+  // ── Message Signing ───────────────────────────────────────────────
+  // Each PeerJS message is signed: {t, payload, nonce, sig}
+  // sig = HMAC(t + '|' + nonce + '|' + JSON.stringify(payload), sessionToken)
+  function signMsg(token, type, payload) {
+    var nonce = randHex(8);
+    var data = type + '|' + nonce + '|' + JSON.stringify(payload);
+    return hmac(token, data).then(function (sig) {
+      return { t: type, p: payload, n: nonce, s: sig };
+    });
+  }
+
+  // Returns promise → true/false
+  function verifyMsg(token, msg) {
+    if (!msg || !msg.t || !msg.n || !msg.s || !msg.p) return Promise.resolve(false);
+    var data = msg.t + '|' + msg.n + '|' + JSON.stringify(msg.p);
+    return hmac(token, data).then(function (expected) {
+      return secureCompare(expected, msg.s);
+    });
+  }
+
+  // ── Challenge-Response Auth ───────────────────────────────────────
+  // Host issues challenge; player proves knowledge of sessionToken without revealing it
+  function generateChallenge() { return randHex(16); }
+
+  // Player computes: HMAC(challenge + '|' + playerName, sessionToken)
+  function solveChallenge(token, challenge, playerName) {
+    return hmac(token, challenge + '|' + playerName);
+  }
+
+  // Host verifies challenge response
+  function verifyChallenge(token, challenge, playerName, response) {
+    return hmac(token, challenge + '|' + playerName).then(function (expected) {
+      return secureCompare(expected, response);
+    });
+  }
+
+  // ── Nonce replay protection ───────────────────────────────────────
+  var _seenNonces = new Set();
+  var _nonceWindow = 120000; // 2 minutes
+  var _nonceTimes = {};
+
+  function checkNonce(nonce) {
+    if (_seenNonces.has(nonce)) return false;
+    _seenNonces.add(nonce);
+    _nonceTimes[nonce] = Date.now();
+    // Purge old nonces
+    var cutoff = Date.now() - _nonceWindow;
+    Object.keys(_nonceTimes).forEach(function (n) {
+      if (_nonceTimes[n] < cutoff) { _seenNonces.delete(n); delete _nonceTimes[n]; }
+    });
+    return true;
+  }
+
+  // ── Input sanitization ────────────────────────────────────────────
+  function esc(s) {
+    if (s == null) return '';
+    return String(s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+      .replace(/'/g, '&#x27;');
+  }
+
+  function sanitizeName(s) {
+    if (!s) return '';
+    return String(s)
+      .replace(/<[^>]*>/g, '')
+      .replace(/[^\u0600-\u06FF\u0041-\u007A\u0041-\u005A\u0030-\u0039\u00C0-\u024F\s\-_.]/g, '')
+      .slice(0, 30).trim() || 'لاعب';
+  }
+
+  function sanitizeCode(s) {
+    return String(s || '').replace(/\D/g, '').slice(0, 6);
+  }
+
+  // ── Rate limiter ──────────────────────────────────────────────────
+  var _rl = {};
+  function rateOk(key, max, windowMs) {
+    var now = Date.now();
+    if (!_rl[key]) _rl[key] = [];
+    _rl[key] = _rl[key].filter(function (t) { return now - t < windowMs; });
+    if (_rl[key].length >= max) return false;
+    _rl[key].push(now); return true;
+  }
+
+  // ── Message schema validator ───────────────────────────────────────
+  var ALLOWED_PLAYER_TYPES = { join: 1, answer: 1 };
+  var ALLOWED_HOST_TYPES = { joined: 1, lobby: 1, challenge: 1, game_start: 1, question: 1, reveal: 1, final: 1, kicked: 1 };
+
+  function validatePlayerMsg(msg) {
+    if (!msg || typeof msg !== 'object') return false;
+    if (!ALLOWED_PLAYER_TYPES[msg.t]) return false;
+    if (msg.t === 'answer') {
+      if (typeof msg.p !== 'object') return false;
+      if (typeof msg.p.idx !== 'number' || msg.p.idx < 0 || msg.p.idx > 3) return false;
+    }
+    return true;
+  }
+
+  function validateHostMsg(msg) {
+    if (!msg || typeof msg !== 'object') return false;
+    if (!ALLOWED_HOST_TYPES[msg.t]) return false;
+    return true;
+  }
+
+  // ── Max connections ────────────────────────────────────────────────
+  var MAX_PLAYERS = 100;
+
+  // ── URL-safe QR token encode/decode ──────────────────────────────
+  // QR URL: base_url#join:CODE:TOKEN
+  function buildQRUrl(baseUrl, code, token) {
+    return baseUrl.split('#')[0] + '#join:' + code + ':' + token;
+  }
+
+  function parseQRHash(hash) {
+    try {
+      var h = (hash || '').replace(/^#/, '');
+      // Support: plain 6-digit code, #join:CODE, or #join:CODE:token
+      var code = '';
+      if (h.startsWith('join:')) {
+        code = sanitizeCode(h.split(':')[1] || '');
+      } else {
+        code = sanitizeCode(h);
+      }
+      if (code.length !== 6) return null;
+      return { code: code, token: '' };
+    } catch (e) { return null; }
+  }
+
+  // ── Public API ─────────────────────────────────────────────────────
+  return {
+    randHex: randHex,
+    hmac: hmac,
+    secureCompare: secureCompare,
+    aesEncrypt: aesEncrypt,
+    aesDecrypt: aesDecrypt,
+    generateSessionToken: generateSessionToken,
+    signMsg: signMsg,
+    verifyMsg: verifyMsg,
+    generateChallenge: generateChallenge,
+    solveChallenge: solveChallenge,
+    verifyChallenge: verifyChallenge,
+    checkNonce: checkNonce,
+    esc: esc,
+    sanitizeName: sanitizeName,
+    sanitizeCode: sanitizeCode,
+    rateOk: rateOk,
+    validatePlayerMsg: validatePlayerMsg,
+    validateHostMsg: validateHostMsg,
+    buildQRUrl: buildQRUrl,
+    parseQRHash: parseQRHash,
+    MAX_PLAYERS: MAX_PLAYERS
+  };
+})();
+
+// Expose helpers globally for backwards compat
+var esc = SEC.esc;
+var sanitizeName = SEC.sanitizeName;
+var sanitizeCode = SEC.sanitizeCode;
+function rateOk(k, m, w) { return SEC.rateOk(k, m, w); }
+
+function validateGrp(arr){
+  if(!Array.isArray(arr))return[];
+  return arr.filter(function(g){
+    return g&&typeof g.n==='string'&&typeof g.code==='string'&&
+           g.code.length===6&&!isNaN(g.code)&&Array.isArray(g.members);
+  }).map(function(g){
+    g.n=SEC.sanitizeName(g.n);
+    g.members=g.members.map(function(m){return SEC.sanitizeName(m);}).filter(Boolean);
+    return g;
+  });
+}
+// ═══════════════════════════════════════════
+// CONSTANTS
+// ═══════════════════════════════════════════
+var LC=[
+  {id:'spelling',n:'الإملاء',tr:'İmla',bg:'var(--blue-bg)',tc:'var(--blue)',bc:'var(--border)',ic:'✍️'},
+  {id:'vocab',n:'المفردات',tr:'Kelimeler',bg:'var(--purple-bg)',tc:'var(--purple)',bc:'var(--border)',ic:'📖'},
+  {id:'grammar',n:'النحو',tr:'Dilbilgisi',bg:'var(--accent-bg)',tc:'var(--orange)',bc:'var(--border)',ic:'📝'},
+  {id:'proverbs',n:'الأمثال',tr:'Atasözleri',bg:'var(--green-bg)',tc:'var(--green)',bc:'var(--border)',ic:'💬'},
+  {id:'riddles',n:'الأحاجي',tr:'Bulmacalar',bg:'var(--red-bg)',tc:'var(--red)',bc:'var(--border)',ic:'🧩'}
+];
+var CC=[
+  {id:'religion',n:'ديني',tr:'Din',bg:'var(--green-bg)',tc:'var(--green)',bc:'var(--border)',ic:'☪️'},
+  {id:'history',n:'تاريخي',tr:'Tarih',bg:'var(--gold-bg)',tc:'var(--gold)',bc:'var(--border)',ic:'🏛️'},
+  {id:'politics',n:'سياسي',tr:'Siyaset',bg:'var(--accent-bg)',tc:'var(--accent)',bc:'var(--border)',ic:'🌐'},
+  {id:'geography',n:'جغرافي',tr:'Coğrafya',bg:'var(--green-bg)',tc:'var(--green)',bc:'var(--border)',ic:'🗺️'},
+  {id:'science',n:'علمي وتقني',tr:'Bilim&Tek.',bg:'var(--blue-bg)',tc:'var(--blue)',bc:'var(--border)',ic:'🔬'},
+  {id:'sports',n:'رياضي',tr:'Spor',bg:'var(--gold-bg)',tc:'var(--gold)',bc:'var(--border)',ic:'⚽'},
+  {id:'persons',n:'شخصيات',tr:'Kişilikler',bg:'var(--purple-bg)',tc:'var(--purple)',bc:'var(--border)',ic:'🧑‍💼'}
+];
+var LVS=[{id:'easy',n:'سهل',tr:'Kolay',c:'#27AE60'},{id:'medium',n:'متوسط',tr:'Orta',c:'#E67E22'},{id:'hard',n:'صعب',tr:'Zor',c:'#E74C3C'}];
+var GCS=['#E74C3C','#3498DB','#27AE60','#9B59B6','#F39C12','#1ABC9C','#E91E63','#FF5722','#00BCD4','#8BC34A'];
+var SYMS=['△','◆','○','□'];
+var ABCD=['أ','ب','ج','د'];
+var ANS_CL=['A','B','C','D'];
+var SPEED_PTS=[1000,800,600,500,400,300,250,200,150,100];
+var ER=['أحسنت! — Aferin!','ممتاز! — Mükemmel!','رائع! — Harika!','صحيح! 🎯'];
+var EW=['لا بأس! — Olmaz!','حاول أكثر! 💪','استمر! — Devam!'];
+var MOTIV_OK=['🔥 سرعة رائعة!','⚡ لا يوقفك شيء!','🌟 في القمة!','🚀 تسارع!','💎 لامع!','🎯 دقة مثالية!'];
+var MOTIV_WR=['💪 ارتد أقوى!','📚 كل خطأ درس','🔄 القادم أفضل!','🎯 ركز أكثر!'];
+
+var CP_D={
+  spelling:'الإملاء والتهجئة الصحيحة والهمزات وتاء التأنيث',
+  vocab:'المفردات العربية ومعانيها ومترادفاتها',
+  grammar:'النحو والصرف وقواعد اللغة العربية',
+  proverbs:'الأمثال الشعبية والحكم العربية',
+  riddles:'الأحاجي والألغاز اللغوية',
+  religion:'الأسئلة الدينية الإسلامية (القرآن والسنة والفقه)',
+  history:'التاريخ العالمي والعربي والحضارات',
+  politics:'السياسة الدولية والدول وقادتها',
+  geography:'الجغرافيا العالمية (عواصم ودول وطبيعة)',
+  science:'العلوم والتكنولوجيا والاكتشافات',
+  sports:'الرياضة العالمية وكرة القدم والبطولات',
+  persons:'شخصيات بارزة في التاريخ والعلم والسياسة (رؤساء ومخترعون وعلماء وقادة وفنانون مشهورون)'
+};
+var LV_D={easy:'سهل للأطفال',medium:'متوسط للجميع',hard:'صعب للمتقدمين'};
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+var S={name:'',tab:'welcome',cat:null,lvl:'medium',qs:[],qi:0,score:0,ok:0,tl:20,ans:false,qcount:10};
+var SELCATS=[];
+var GRP=[],TI=null;
+var PARTICIPANTS=[]; // Global list of participant names
+// Host state
+var H={peer:null,code:'',token:'',conns:{},players:{},connStates:{},qs:[],qi:-1,phase:'setup',selcats:[],lvl:'medium',qdur:20,qcount:10,answOrder:[],timerInterval:null,tl:20,customQs:[],useCustom:false};
+// Player state  
+var P={peer:null,conn:null,code:'',token:'',name:'',score:0,rank:'-',phase:'join',players:[],currentQ:null,answered:false,totalQ:0,qi:0};
+
+function g(id){return document.getElementById(id)}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function AC(){return LC.concat(CC)}
+function CI(id){return AC().filter(function(c){return c.id===id})[0]||{n:'',tr:'',ic:'',bg:'#F5F5F5',tc:'#666',bc:'#DDD'}}
+function rep(ch,n){var s='';for(var i=0;i<n;i++)s+=ch;return s;}
+function saveGrp(){
+  SEC.aesEncrypt(GRP).then(function(enc){
+    try{localStorage.setItem('lg_grp_v2',enc);}catch(e){}
+  }).catch(function(){
+    // Fallback: store with basic XOR if Web Crypto fails
+    try{
+      var s=JSON.stringify(GRP),k=31,o=[];
+      for(var i=0;i<s.length;i++)o.push((s.charCodeAt(i)^((k*(i+1))%127)).toString(16).padStart(2,'0'));
+      localStorage.setItem('lg_grp_v2','xor:'+o.join(''));
+    }catch(er){}
+  });
+}
+function loadGrp(){
+  var raw=localStorage.getItem('lg_grp_v2');
+  if(!raw){return;}
+  if(raw.startsWith('xor:')){
+    // XOR fallback decode
+    try{
+      var hex=raw.slice(4),k=31,chars=[];
+      for(var i=0;i<hex.length;i+=2){chars.push(String.fromCharCode(parseInt(hex.substr(i,2),16)^((k*(i/2+1))%127)));}
+      GRP=validateGrp(JSON.parse(chars.join(''))||[]);
+    }catch(e){}
+    return;
+  }
+  SEC.aesDecrypt(raw).then(function(dec){
+    if(dec)GRP=validateGrp(dec);
+  }).catch(function(){GRP=[];});
+}
+function genCode(){var c;do{c=String(Math.floor(100000+Math.random()*900000));}while(GRP.some(function(g){return g.code===c;}));return c;}
+function genLiveCode(){return String(Math.floor(100000+Math.random()*900000));}
+function toast(msg,dur){
+  var t=document.createElement('div');
+  t.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;padding:10px 20px;border-radius:100px;font-size:13px;font-weight:700;z-index:999;direction:rtl;white-space:nowrap';
+  t.textContent=msg;document.body.appendChild(t);
+  setTimeout(function(){t.remove();},dur||2500);
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function GT(t){
+  clearInterval(TI);
+  var tabMap={nt0:'solo',nt1:'participants',nt1b:'groups',nt2:'live'};
+  Object.keys(tabMap).forEach(function(id){
+    var el=g(id);if(!el)return;
+    el.style.borderBottomColor=tabMap[id]===t?'var(--gold)':'transparent';
+    el.style.color=tabMap[id]===t?'var(--gold)':'var(--text2)';
+  });
+  S.tab=t;var ct=g('ct');if(!ct)return;
+  if(t==='solo')ct.innerHTML=sCat();
+  else if(t==='participants')ct.innerHTML=sPart();
+  else if(t==='groups')ct.innerHTML=sGrp();
+  else ct.innerHTML=sLive();
+  UH();
+}
+
+function show(sc){
+  clearInterval(TI);var ct=g('ct'),nav=g('nav');if(!ct)return;
+  if(sc==='welcome'){if(nav)nav.style.display='none';ct.innerHTML=sWel();return;}
+  if(nav)nav.style.display='block';
+  var M={cat:sCat,level:sLvl,loading:sLoad,playing:sPly,results:sRes,
+         groups:sGrp,compete:sCompete,compplay:sCompPly,compres:sCompRes,
+         live:sLive,host_room:sHostRoom,host_q:sHostQ,host_qrev:sHostQRev,host_final:sHostFinal,
+         player_join:sPlayerJoin,player_lobby:sPlayerLobby,player_q:sPlayerQ,player_fb:sPlayerFb,player_final:sPlayerFinal};
+  ct.innerHTML=M[sc]?M[sc]():sWel();
+  if(sc==='playing')tick();
+  UH();
+}
+
+function UH(){
+  var hs=g('hs'),hi=g('hi');
+  if(hs)hs.textContent=S.score>0?'★ '+S.score:'';
+  if(hi){
+    if(S.tab==='playing')hi.textContent=(S.qi+1)+'/'+S.qs.length;
+    else if(S.tab==='compplay')hi.textContent='';
+    else hi.textContent='';
+  }
+}
+
+// ═══════════════════════════════════════════
+// WELCOME
+// ═══════════════════════════════════════════
+function sWel(){
+  return'<div style="text-align:center;padding:10px 0 20px">'+
+  '<div style="font-size:72px;background:linear-gradient(135deg,var(--gold-lt),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800;line-height:1;margin-bottom:8px">ع</div>'+
+  '<p style="color:var(--text2);font-size:13px;margin-bottom:3px">لعبة تعليمية وثقافية تفاعلية شاملة</p>'+
+  '<p class="tr" style="text-align:center;margin-bottom:22px">Kapsamlı interaktif eğitici kültür oyunu</p>'+
+  '<div class="bg" style="text-align:right;margin-bottom:14px">'+
+  '<label style="font-size:12px;color:var(--text2);display:block;margin-bottom:6px">اسمك — İsmin</label>'+
+  '<input id="nm" type="text" placeholder="اكتب اسمك..." value="'+S.name+'" oninput="S.name=this.value" onkeydown="if(event.key===\'Enter\')SA()"/>'+
+  '</div>'+
+  '<button onclick="SA()" class="bgold" style="margin-bottom:12px">ابدأ اللعبة — Başla 🎮</button>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px">'+
+  '<div style="background:var(--bg-card);border-radius:10px;padding:10px;text-align:center"><div style="font-size:22px">🧠</div><div style="font-size:11px;color:var(--text2);margin-top:4px">11 موضوعاً</div></div>'+
+  '<div style="background:var(--bg-card);border-radius:10px;padding:10px;text-align:center"><div style="font-size:22px">🔴</div><div style="font-size:11px;color:var(--text2);margin-top:4px">لعب مباشر</div></div>'+
+  '<div style="background:var(--bg-card);border-radius:10px;padding:10px;text-align:center"><div style="font-size:22px">🏆</div><div style="font-size:11px;color:var(--text2);margin-top:4px">تحدي الفرق</div></div>'+
+  '</div>'+
+  '<p style="color:var(--text3);font-size:11px;margin-top:14px">مدعوم بالذكاء الاصطناعي • YZ destekli</p>'+
+  '<button onclick="showChangePinModal()" style="background:transparent;border:1.5px solid var(--border);border-radius:10px;padding:8px 18px;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;font-family:inherit;margin-top:12px;display:inline-flex;align-items:center;gap:6px">🔐 تغيير رمز الدخول</button>'+
+  '</div>';
+}
+function SA(){
+  var nm=g('nm');S.name=sanitizeName(nm?nm.value:'');if(!S.name)S.name='لاعب';
+  loadGrp();var nav=g('nav');if(nav)nav.style.display='block';GT('solo');
+}
+
+// ═══════════════════════════════════════════
+// SOLO
+// ═══════════════════════════════════════════
+function catCard(c,mode){
+  if(mode==='solo'){
+    var sel=S.cat===c.id;
+    return'<div onclick="selC(\''+c.id+'\')" style="background:'+c.bg+';border-radius:12px;padding:14px 11px;cursor:pointer;border:2px solid '+(sel?'var(--gold)':c.bc||'var(--border)')+';box-shadow:0 2px 8px rgba(0,0,0,.06);transition:.15s;">'+
+    '<div style="font-size:20px;margin-bottom:4px">'+c.ic+'</div>'+
+    '<div style="font-size:13px;font-weight:700">'+c.n+'</div>'+
+    '<div class="tr">'+c.tr+'</div></div>';
+  }
+  if(mode==='group'){
+    var gsel=S.cat===c.id;
+    return'<div onclick="S.cat=\''+c.id+'\';var ct=g(\'ct\');if(ct)ct.innerHTML=sCompete()" style="background:var(--bg-card2);border-radius:8px;padding:9px 7px;cursor:pointer;border:1.5px solid '+(gsel?'var(--gold)':'var(--border)')+';text-align:center">'+
+    '<div style="font-size:17px">'+c.ic+'</div>'+
+    '<div style="font-size:11px;font-weight:700;margin-top:3px">'+c.n+'</div></div>';
+  }
+  // multi (live)
+  var lsel=H.selcats.indexOf(c.id)>=0;
+  var ltc=c.tc||'var(--text2)';var lbc=c.bc||'var(--border)';
+  return'<div onclick="toggleHCat(\''+c.id+'\')" style="background:'+(lsel?c.bg:'var(--card2)')+';border-radius:9px;padding:9px 7px;cursor:pointer;border:1.5px solid '+(lsel?'var(--gold)':lbc)+';text-align:center;transition:.15s">'+
+  '<div style="font-size:18px">'+c.ic+'</div>'+
+  '<div style="font-size:10px;font-weight:700;margin-top:3px;color:'+ltc+'">'+c.n+'</div>'+
+  (lsel?'<div style="font-size:8px;color:var(--gold);margin-top:2px;font-weight:700">✓</div>':'')+
+  '</div>';
+}
+function sCat(){
+  var h='<div><h3 style="font-size:15px;color:var(--gold);margin-bottom:2px">اختر الموضوع</h3>'+
+  '<div class="tr" style="margin-bottom:12px">Konu seç</div>'+
+  '<div style="background:#0A1220;border-radius:7px;padding:7px 10px;margin-bottom:8px;display:inline-block;font-size:11px;font-weight:700;color:var(--blue)">🔤 اللغة العربية</div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">';
+  for(var i=0;i<LC.length;i++)h+=catCard(LC[i],'solo');
+  h+='</div><div style="background:#0A1A0A;border-radius:7px;padding:7px 10px;margin-bottom:8px;display:inline-block;font-size:11px;font-weight:700;color:#70C060">🌍 ثقافة عامة</div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">';
+  for(var j=0;j<CC.length;j++)h+=catCard(CC[j],'solo');
+  h+='</div>';
+  if(S.cat)h+='<button onclick="show(\'level\')" class="bgold">التالي ←</button>';
+  return h+'</div>';
+}
+function sLvl(){
+  var ci=CI(S.cat);
+  var h='<div><div class="bg" style="margin-bottom:14px;display:flex;align-items:center;gap:10px">'+
+  '<div style="font-size:26px">'+ci.ic+'</div><div><div style="font-size:15px;font-weight:700;color:var(--gold)">'+ci.n+'</div><div class="tr">'+ci.tr+'</div></div></div>'+
+  '<h3 style="font-size:15px;color:var(--gold);margin-bottom:12px">اختر المستوى</h3>'+
+  '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">';
+  for(var i=0;i<LVS.length;i++){
+    var l=LVS[i];
+    h+='<div onclick="selL(\''+l.id+'\')" style="background:var(--bg-card);border-radius:10px;padding:13px;cursor:pointer;border:2px solid '+(S.lvl===l.id?l.c:'var(--border)')+';display:flex;align-items:center;gap:12px">'+
+    '<div style="width:11px;height:11px;border-radius:50%;background:'+l.c+';flex-shrink:0"></div>'+
+    '<div style="font-size:15px;font-weight:700">'+l.n+' — <span style="font-size:12px;color:var(--text2)">'+l.tr+'</span></div></div>';
+  }
+  h+='</div>'+
+  '<div style="margin-bottom:14px">'+
+  '<div style="font-size:12px;color:var(--text2);font-weight:700;margin-bottom:8px">عدد الأسئلة</div>'+
+  '<div style="display:flex;gap:6px">'+
+  ['5','10','15','20','30'].map(function(v){return'<div onclick="S.qcount='+v+';var ct=g(\'ct\');if(ct)ct.innerHTML=sLvl()" style="flex:1;padding:8px 4px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:700;text-align:center;border:1.5px solid '+(S.qcount===parseInt(v)?'var(--gold)':'var(--border)')+';background:'+(S.qcount===parseInt(v)?'var(--gold-bg)':'var(--card)')+';color:'+(S.qcount===parseInt(v)?'var(--gold)':'var(--text2)')+'">'+v+'</div>';}).join('')+
+  '</div></div>';
+  if(S.lvl)h+='<button onclick="goSolo()" class="bgold">العب الآن 🎮</button>';
+  return h+'</div>';
+}
+function sLoad(){return'<div style="text-align:center;padding:70px 0"><div id="sp" style="font-size:40px;color:var(--gold)">◌</div><p style="color:var(--text2);font-size:14px;margin-top:14px">يحضر أسئلة جديدة بالذكاء الاصطناعي...</p></div>';}
+function sPly(){
+  var q=S.qs[S.qi];if(!q)return'';
+  var ci=CI(S.cat);var pct=Math.round((S.qi/S.qs.length)*100);
+  var h='<div><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">'+
+  '<span>'+ci.ic+'</span>'+
+  '<div style="flex:1;background:var(--bg-card);border-radius:100px;height:4px;overflow:hidden"><div style="background:var(--gold);height:100%;width:'+pct+'%;border-radius:100px;transition:.4s"></div></div>'+
+  '<div id="td" style="background:var(--bg-card);border-radius:7px;padding:3px 9px;font-size:13px;font-weight:700;color:var(--gold);min-width:30px;text-align:center">'+S.tl+'</div></div>'+
+  '<div class="bg" style="margin-bottom:12px"><p style="font-size:15px;line-height:1.9;margin-bottom:4px">'+q.question+'</p>'+(q.tr?'<p class="tr">'+q.tr+'</p>':'')+
+  '</div>';
+  for(var i=0;i<q.options.length;i++)h+='<button id="o'+i+'" onclick="pick('+i+')" class="opt">'+ABCD[i]+'. '+q.options[i]+'</button>';
+  h+='<div id="fb" style="display:none;border-radius:9px;padding:11px 12px;font-size:13px;line-height:1.8;margin-top:4px"></div>'+
+  '<button id="nb" onclick="nxt()" style="display:none;background:#1D8378;color:#fff;border:none;border-radius:9px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;width:100%;margin-top:10px;font-family:inherit"></button></div>';
+  return h;
+}
+function sRes(){
+  var pct=Math.round((S.ok/S.qs.length)*100);var st=pct>=80?3:pct>=60?2:pct>=40?1:0;
+  var ci=CI(S.cat);
+  return'<div style="text-align:center"><div style="font-size:44px;letter-spacing:5px;margin-bottom:8px"><span style="color:var(--gold)">'+rep('★',st)+'</span><span style="color:var(--text3)">'+rep('★',3-st)+'</span></div>'+
+  '<h2 style="font-size:20px;font-weight:700;color:var(--gold);margin-bottom:4px">'+(pct>=80?'ممتاز! Mükemmel!':pct>=60?'جيد! Çok iyi!':pct>=40?'حسن! İyi!':'لا بأس!')+'</h2>'+
+  '<p style="color:var(--text2);font-size:12px;margin-bottom:16px">'+ci.ic+' '+ci.n+' — '+S.name+'</p>'+
+  '<div class="bg" style="margin-bottom:16px"><div style="display:flex;justify-content:space-around;align-items:center">'+
+  '<div><div style="font-size:30px;font-weight:700;color:var(--gold)">'+S.score+'</div><div style="font-size:10px;color:var(--text2)">نقطة</div></div>'+
+  '<div style="width:1px;background:var(--border);height:36px"></div>'+
+  '<div><div style="font-size:30px;font-weight:700;color:var(--green)">'+S.ok+'</div><div style="font-size:10px;color:var(--text2)">صحيح</div></div>'+
+  '<div style="width:1px;background:var(--border);height:36px"></div>'+
+  '<div><div style="font-size:30px;font-weight:700;color:var(--red)">'+(S.qs.length-S.ok)+'</div><div style="font-size:10px;color:var(--text2)">خطأ</div></div>'+
+  '</div></div>'+
+  '<button onclick="goSolo()" class="bgold" style="margin-bottom:8px">مرة أخرى 🔄</button>'+
+  '<button onclick="GT(\'solo\')" class="bdark" style="margin-top:8px">تغيير الموضوع</button></div>';
+}
+
+// ═══════════════════════════════════════════
+// GROUPS (turn-based)
+// ═══════════════════════════════════════════
+function sGrp(){
+  var h='<div>'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">'+
+  '<div><h3 style="font-size:15px;color:var(--gold)">المجموعات</h3></div>'+
+  '<div style="display:flex;gap:6px">'+
+  (PARTICIPANTS.length>=2?'<button onclick="GT(\'participants\')" style="background:var(--purple-bg);color:var(--purple);border:1.5px solid var(--purple);border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer;font-size:12px;font-family:inherit">🎲 توزيع</button>':'')+
+  '<button onclick="showCrtGrp()" style="background:var(--gold);color:var(--bg-card);border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px;font-family:inherit">+ إنشاء</button>'+
+  '</div></div>'+
+  '<div class="bg" style="margin-bottom:16px">'+
+  '<div style="font-size:12px;color:var(--text2);margin-bottom:8px">انضم بالكود</div>'+
+  '<div style="display:flex;gap:8px">'+
+  '<input id="jc" type="text" maxlength="6" placeholder="الكود السداسي" style="flex:1;text-align:center;letter-spacing:4px;font-size:17px;font-weight:700;font-family:monospace"/>'+
+  '<button onclick="joinByCode()" style="background:#1D8378;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">انضم</button></div>'+
+  '<div id="jmsg" style="font-size:12px;margin-top:6px;min-height:16px"></div></div>';
+  if(GRP.length===0){
+    h+='<div style="text-align:center;padding:28px 0;color:var(--text3)"><div style="font-size:38px;margin-bottom:10px">👥</div><p style="font-size:13px">لا توجد مجموعات بعد</p></div>';
+  } else {
+    for(var i=0;i<GRP.length;i++){
+      var grp=GRP[i];
+      h+='<div style="background:var(--bg-card);border-radius:12px;padding:13px;margin-bottom:10px;border:1px solid var(--border)">'+
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'+
+      '<div style="width:40px;height:40px;border-radius:50%;background:'+grp.c+';display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#fff;flex-shrink:0">'+grp.n[0]+'</div>'+
+      '<div style="flex:1"><div style="font-weight:700;font-size:15px">'+grp.n+'</div>'+
+      '<div style="font-size:11px;color:var(--text2)">'+grp.members.length+' عضو | نقاط: '+grp.s+'</div></div>'+
+      '<div style="text-align:center"><div style="font-family:monospace;font-size:18px;font-weight:700;color:var(--gold);letter-spacing:3px">'+grp.code+'</div>'+
+      '<div style="font-size:9px;color:var(--text2)">كود الانضمام</div></div></div>'+
+      (grp.members.length?'<div style="font-size:12px;color:var(--text2);margin-bottom:10px">👤 '+grp.members.join('، ')+'</div>':'')+
+      '<div style="display:flex;gap:6px">'+
+      '<button onclick="showQR('+i+')" style="flex:1;background:var(--blue-bg);color:var(--blue);border:none;border-radius:8px;padding:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">📱 QR</button>'+
+      '<button onclick="showShareCode('+i+')" style="flex:1;background:var(--green-bg);color:var(--green);border:none;border-radius:8px;padding:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">🔗 مشاركة</button>'+
+      '<button onclick="delGrp('+i+')" style="background:#5A1010;color:#FFB3B3;border:none;border-radius:8px;padding:8px 10px;font-size:12px;cursor:pointer;font-family:inherit">🗑️</button>'+
+      '</div></div>';
+    }
+    if(GRP.length>=2)h+='<button onclick="show(\'compete\')" class="bgold" style="margin-top:8px">بدء التحدي بالأدوار 🏆</button>';
+  }
+  return h+'</div>';
+}
+function sCompete(){
+  if(GRP.length<2)return'<div style="text-align:center;padding:40px 0"><div style="font-size:38px;margin-bottom:12px">🏆</div><p style="font-size:14px;margin-bottom:16px">تحتاج مجموعتين على الأقل</p><button onclick="GT(\'groups\')" class="bgold">إنشاء مجموعات</button></div>';
+  var sorted=GRP.slice().sort(function(a,b){return b.s-a.s});
+  var medals=['🥇','🥈','🥉'];
+  var h='<div><div style="margin-bottom:14px"><h3 style="font-size:15px;color:var(--gold)">تحدي الأدوار 🏆</h3></div>';
+  for(var i=0;i<sorted.length;i++){
+    var grp=sorted[i];
+    h+='<div style="background:var(--bg-card);border-radius:9px;padding:10px 12px;display:flex;align-items:center;gap:9px;margin-bottom:7px">'+
+    '<div style="font-size:17px;min-width:22px">'+(medals[i]||'•')+'</div>'+
+    '<div style="width:28px;height:28px;border-radius:50%;background:'+grp.c+';display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px;flex-shrink:0">'+grp.n[0]+'</div>'+
+    '<div style="flex:1"><div style="font-size:14px;font-weight:700">'+grp.n+'</div>'+
+    '<div style="font-size:10px;color:var(--text2)">'+grp.members.length+' عضو</div></div>'+
+    '<div style="font-size:17px;font-weight:700;color:var(--gold)">'+grp.s+'</div></div>';
+  }
+  h+='<div class="bg" style="margin-top:14px"><h4 style="font-size:13px;color:var(--gold);margin-bottom:10px">إعداد التحدي</h4>'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">'+
+  '<div style="font-size:12px;color:var(--text)">الموضوعات'+(SELCATS.length>0?' <span style="color:var(--gold)">('+SELCATS.length+')</span>':'')+'</div>'+
+  '<div style="display:flex;gap:5px">'+
+  '<button onclick="selAllGrpCats()" style="background:var(--green-bg);color:var(--green);border:none;border-radius:6px;padding:4px 9px;font-size:11px;cursor:pointer;font-family:inherit">الكل</button>'+
+  '<button onclick="SELCATS=[];var ct=g(\'ct\');if(ct)ct.innerHTML=sCompete()" style="background:var(--red-bg);color:var(--red);border:none;border-radius:6px;padding:4px 9px;font-size:11px;cursor:pointer;font-family:inherit">مسح</button>'+
+  '</div></div>'+
+  '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:8px">';
+  for(var j=0;j<LC.length;j++)h+=catCardGrp(LC[j]);
+  h+='</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:12px">';
+  for(var k=0;k<CC.length;k++)h+=catCardGrp(CC[k]);
+  h+='</div><div style="font-size:12px;color:var(--text);margin-bottom:7px">المستوى</div>'+
+  '<div style="display:flex;gap:6px;margin-bottom:14px">';
+  for(var l=0;l<LVS.length;l++){
+    var lv=LVS[l];
+    h+='<div onclick="S.lvl=\''+lv.id+'\';var ct=g(\'ct\');if(ct)ct.innerHTML=sCompete()" style="flex:1;background:var(--bg-card2);border-radius:8px;padding:9px 5px;cursor:pointer;border:1.5px solid '+(S.lvl===lv.id?lv.c:'var(--border)')+';text-align:center;font-size:12px;font-weight:700">'+lv.n+'</div>';
+  }
+  // qcount selector
+  h+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">'+
+  '<div style="font-size:12px;color:var(--text2);font-weight:700">عدد الأسئلة</div>'+
+  '<div style="display:flex;gap:5px;flex:1;flex-wrap:wrap">'+ 
+  ['5','10','15','20','30'].map(function(v){return'<div onclick="COMP.qcount='+v+';var ct=g(\'ct\');if(ct)ct.innerHTML=sCompete()" style="padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;border:1.5px solid '+(COMP.qcount===parseInt(v)?'var(--gold)':'var(--border)')+';background:'+(COMP.qcount===parseInt(v)?'var(--gold-bg)':'var(--card)')+';color:'+(COMP.qcount===parseInt(v)?'var(--gold)':'var(--text2)')+'">'+v+'</div>';}).join('')+
+  '</div></div>'+
+  // Custom Q button
+  '<div style="display:flex;align-items:center;gap:10px;background:var(--bg-card2);border-radius:10px;padding:10px 12px;margin-bottom:14px;border:1px solid var(--border)">'+
+  '<span style="font-size:18px">✏️</span>'+
+  '<div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--text)">أسئلة مخصصة'+(COMP.customQs&&COMP.customQs.length>0?' <span style="background:var(--gold-bg);color:var(--gold);border-radius:100px;padding:1px 8px;font-size:11px">'+COMP.customQs.length+'</span>':'')+
+  '</div><div style="font-size:11px;color:var(--text3)">اكتب أسئلتك الخاصة</div></div>'+
+  '<button onclick="showCustomQModal(\'group\')" style="background:var(--gold-bg);color:var(--gold);border:1.5px solid var(--gold);border-radius:9px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">إدارة ✏️</button>'+
+  '</div>'+
+  (SELCATS.length>0&&S.lvl?'<button onclick="startGrpGame()" class="bgold">🏁 ابدأ التحدي</button>':
+  '<div style="background:var(--bg-card2);border:1px dashed var(--border2);border-radius:10px;padding:12px;text-align:center;font-size:13px;color:var(--text3)">📚 اختر موضوعاً ومستوى</div>')+
+  '</div></div>';
+  return h;
+}
+function catCardGrp(c){
+  var sel=SELCATS.indexOf(c.id)>=0;
+  var tc2=c.tc||'var(--text2)';var bc2=c.bc||'var(--border)';
+  return'<div onclick="toggleSCat(\''+c.id+'\')" style="background:'+(sel?c.bg:'var(--card2)')+';border-radius:9px;padding:9px 7px;cursor:pointer;border:1.5px solid '+(sel?'var(--gold)':bc2)+';text-align:center;transition:.15s">'+
+  '<div style="font-size:17px">'+c.ic+'</div>'+
+  '<div style="font-size:10px;font-weight:700;margin-top:3px;color:'+tc2+'">'+c.n+'</div>'+
+  (sel?'<div style="font-size:8px;color:var(--gold);margin-top:1px">✓</div>':'')+
+  '</div>';
+}
+function toggleSCat(id){var i=SELCATS.indexOf(id);if(i>=0)SELCATS.splice(i,1);else SELCATS.push(id);var ct=g('ct');if(ct)ct.innerHTML=sCompete();}
+function selAllGrpCats(){SELCATS=AC().map(function(c){return c.id;});var ct=g('ct');if(ct)ct.innerHTML=sCompete();}
+
+var COMP={grps:[],qi:0,qs:[],cur:0,sc:{},okC:{},customQs:[],useCustom:false,qcount:10};
+function sCompPly(){
+  var grp=GRP[COMP.cur],q=COMP.qs[COMP.qi];if(!q||!grp)return'';
+  var pct=Math.round((COMP.qi/COMP.qs.length)*100);
+  var h='<div>'+
+  '<div style="background:var(--bg-card);border-radius:9px;padding:9px 12px;display:flex;align-items:center;gap:9px;margin-bottom:12px">'+
+  '<div style="width:28px;height:28px;border-radius:50%;background:'+grp.c+';display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px">'+grp.n[0]+'</div>'+
+  '<div style="flex:1"><div style="font-size:13px;font-weight:700">'+grp.n+'</div><div style="font-size:10px;color:var(--text2)">'+CI(q._cat||'').ic+' '+CI(q._cat||'').n+'</div></div>'+
+  '<div style="font-size:15px;font-weight:700;color:var(--gold)">'+COMP.sc[COMP.cur]+' ★</div></div>'+
+  '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">'+
+  '<div style="flex:1;background:var(--bg-card);border-radius:100px;height:4px;overflow:hidden"><div style="background:'+grp.c+';height:100%;width:'+pct+'%;border-radius:100px;transition:.4s"></div></div>'+
+  '<div id="td" style="background:var(--bg-card);border-radius:7px;padding:3px 9px;font-size:13px;font-weight:700;color:var(--gold);min-width:30px;text-align:center">'+S.tl+'</div></div>'+
+  '<div class="bg" style="margin-bottom:12px"><p style="font-size:15px;line-height:1.9;margin-bottom:4px">'+q.question+'</p>'+(q.tr?'<p class="tr">'+q.tr+'</p>':'')+
+  '</div>';
+  for(var i=0;i<q.options.length;i++)h+='<button id="o'+i+'" onclick="cpick('+i+')" class="opt">'+ABCD[i]+'. '+q.options[i]+'</button>';
+  h+='<div id="fb" style="display:none;border-radius:9px;padding:11px 12px;font-size:13px;line-height:1.8;margin-top:4px"></div>'+
+  '<div id="qres" style="display:none"></div>'+
+  '<button id="nb" onclick="cnxt()" style="display:none;background:#1D8378;color:#fff;border:none;border-radius:9px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;width:100%;margin-top:10px;font-family:inherit"></button></div>';
+  return h;
+}
+function sCompRes(){
+  var sorted=[];
+  for(var i=0;i<COMP.grps.length;i++)sorted.push({n:GRP[COMP.grps[i]].n,c:GRP[COMP.grps[i]].c,sc:COMP.sc[i],ok:COMP.okC[i]||0,m:GRP[COMP.grps[i]].members});
+  sorted.sort(function(a,b){return b.sc-a.sc});
+  var w=sorted[0];var medals=['🥇','🥈','🥉'];var total=COMP.qs.length;
+  var h='<div style="text-align:center"><div style="font-size:44px;margin-bottom:8px" class="bi">🏆</div>'+
+  '<h2 style="font-size:19px;font-weight:700;color:var(--gold);margin-bottom:3px">انتهى التحدي!</h2>'+
+  '<div style="background:var(--green-bg);border:1.5px solid var(--green);border-radius:11px;padding:13px;margin:14px 0">'+
+  '<div style="font-size:11px;color:var(--green);margin-bottom:3px">الفائز 🎉</div>'+
+  '<div style="font-size:22px;font-weight:700;color:var(--gold)">'+w.n+'</div>'+
+  '<div style="font-size:28px;font-weight:700;color:var(--green)">'+w.sc+' نقطة</div></div>';
+  for(var i=0;i<sorted.length;i++){
+    var grp=sorted[i];var pct=Math.round((grp.ok/total)*100);
+    h+='<div style="background:var(--bg-card);border-radius:10px;padding:12px;margin-bottom:8px;'+(i===0?'border:1.5px solid var(--gold)':'')+'">'+
+    '<div style="display:flex;align-items:center;gap:9px;margin-bottom:7px">'+
+    '<div style="font-size:19px">'+(medals[i]||'•')+'</div>'+
+    '<div style="width:30px;height:30px;border-radius:50%;background:'+grp.c+';display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px">'+grp.n[0]+'</div>'+
+    '<div style="flex:1"><div style="font-weight:700">'+grp.n+'</div><div style="font-size:11px;color:var(--text2)">'+grp.m.join('، ')+'</div></div>'+
+    '<div><div style="font-size:17px;font-weight:700;color:'+(i===0?'var(--gold)':'#DDE6FF')+'">'+grp.sc+'</div>'+
+    '<div style="font-size:10px;color:var(--text2)">'+pct+'%</div></div></div>'+
+    '<div style="background:var(--bg-card2);border-radius:100px;height:6px;overflow:hidden">'+
+    '<div style="background:'+grp.c+';height:100%;width:'+Math.round((grp.sc/Math.max(1,sorted[0].sc))*100)+'%;border-radius:100px"></div></div></div>';
+  }
+  h+='<button onclick="startGrpGame()" class="bgold" style="margin-top:8px;margin-bottom:7px">تحدي جديد 🔄</button>'+
+  '<button onclick="show(\'compete\')" class="bdark" style="margin-top:7px">العودة</button></div>';
+  return h;
+}
+
+// ═══════════════════════════════════════════
+// LIVE MODE
+// ═══════════════════════════════════════════
+function sLive(){
+  var _ua2=navigator.userAgent||'';
+  var _isBrave2=!!(navigator.brave&&navigator.brave.isBrave)||/Brave/.test(_ua2);
+  var _braveNote=_isBrave2?
+    '<div style="background:#FFF7ED;border:1.5px solid #F59E0B;border-radius:12px;padding:11px 13px;margin-bottom:14px">'+
+    '<div style="font-size:12px;font-weight:700;color:#92400E;margin-bottom:5px">🛡️ Brave محشوش — ايقف Shields</div>'+
+    '<div style="font-size:11px;color:#78350F;line-height:1.9">'+
+    'اضغط على أيقونة الدرع 🛡️ في شريط العنوان وأوقف Brave Shields<br>أو افتح الملف في Chrome / Firefox</div>'+
+    '</div>':'';
+  return'<div>'+_braveNote+
+  '<div style="text-align:center;margin-bottom:20px">'+
+  '<span class="live-badge" style="font-size:13px;padding:4px 14px">🔴 LIVE</span>'+
+  '<div style="font-size:13px;color:var(--text2);margin-top:8px">تحدي مباشر على أجهزة مختلفة</div>'+
+  '<div class="tr" style="text-align:center">Farklı cihazlarda canlı yarışma</div></div>'+
+  // Host card
+  '<div onclick="startHostSetup()" style="background:linear-gradient(135deg,#EEF4FF,#F5F3FF);border:2px solid var(--gold);border-radius:16px;padding:20px;cursor:pointer;margin-bottom:12px;text-align:center" class="pop">'+
+  '<div style="font-size:40px;margin-bottom:10px">📺</div>'+
+  '<div style="font-size:18px;font-weight:700;color:var(--gold)">📺 أنا المضيف</div>'+
+  '<div style="font-size:13px;color:var(--text2);margin-top:5px">وصّل جهازك بالشاشة الكبيرة</div>'+
+  '<div class="tr" style="text-align:center;margin-top:3px">Ekrana bağla • Sorular burada</div>'+
+  '<div style="margin-top:12px;display:flex;justify-content:center;gap:8px">'+
+  '<span style="background:var(--green-bg);color:var(--green);border-radius:100px;padding:3px 10px;font-size:11px">أكثر من 10 مشاركين</span>'+
+  '<span style="background:#1A2A4A;color:var(--blue);border-radius:100px;padding:3px 10px;font-size:11px">سباق سرعة</span></div></div>'+
+  // Player card
+  '<div onclick="show(\'player_join\')" style="background:linear-gradient(135deg,#F0FDF4,#F0F9FF);border:2px solid var(--green);border-radius:16px;padding:20px;cursor:pointer;text-align:center" class="pop">'+
+  '<div style="font-size:40px;margin-bottom:10px">📱</div>'+
+  '<div style="font-size:18px;font-weight:700;color:var(--green)">📱 انضم للعبة</div>'+
+  '<div style="font-size:13px;color:var(--text2);margin-top:5px">أدخل الكود للانضمام من جهازك</div>'+
+  '<div class="tr" style="text-align:center;margin-top:3px">Kodla katıl • Kendi cihazından oyna</div>'+
+  '<div style="margin-top:12px;display:flex;justify-content:center;gap:8px">'+
+  '<span style="background:var(--green-bg);color:var(--green);border-radius:100px;padding:3px 10px;font-size:11px">ادخل الكود أو امسح QR</span></div></div>'+
+  // How it works
+  '<div style="background:var(--accent-bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:16px">'+
+  '<div style="font-size:13px;color:var(--accent);font-weight:700;margin-bottom:8px">💡 كيف يعمل؟</div>'+
+  '<div style="font-size:12px;color:var(--text2);line-height:2">'+
+  '① المضيف ينشئ الغرفة ويعرض الـ QR على الشاشة الكبيرة<br>'+
+  '② الجميع يمسح الـ QR أو يدخل الكود من هاتفه<br>'+
+  '③ السؤال يظهر للجميع في نفس الوقت<br>'+
+  '④ أسرع إجابة صحيحة = أكثر نقاط 🚀</div></div></div>';
+}
+
+// ─────────────────────────────────────────
+// HOST SCREENS
+// ─────────────────────────────────────────
+function startHostSetup(){
+  H.code=genLiveCode();H.token=SEC.generateSessionToken();H.selcats=[];H.lvl='medium';H.qdur=20;H.qcount=10;H.conns={};H.players={};H.connStates={};H.qs=[];H.qi=-1;H.phase='setup';
+  show('host_room');
+  setTimeout(initHostPeer,200);
+}
+
+function sHostRoom(){
+  var pCount=Object.keys(H.players).length;
+  var _ua3=navigator.userAgent||'';
+  var _isBrave3=!!(navigator.brave&&navigator.brave.isBrave)||/Brave/.test(_ua3);
+  var _braveWarnHost=_isBrave3?'<div style="background:#FFF7ED;border:1.5px solid #F59E0B;border-radius:10px;padding:10px 12px;margin-bottom:12px"><div style="font-size:12px;font-weight:700;color:#92400E">🛡️ Brave — أوقف Shields للاتصال</div><div style="font-size:11px;color:#78350F">اضغط 🛡️ في شريط العنوان ← أوقف Brave Shields</div></div>':'';
+  var h='<div>'+_braveWarnHost+
+  // Code + QR
+  '<div style="background:linear-gradient(135deg,#EEF4FF,#F0F9FF);border-radius:14px;padding:16px;margin-bottom:14px;text-align:center;border:1px solid var(--border)">'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="font-size:12px;color:var(--text2)">رمز الغرفة — Oda kodu</div><div style="background:var(--green-bg);color:var(--green);font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;border:1px solid #27AE60">🔒 محمي</div></div>'+
+  '<div class="code-box" style="margin-bottom:12px">'+H.code+'</div>'+
+  '<div id="hqr" style="background:#fff;padding:12px;border-radius:10px;display:inline-block;margin-bottom:10px"></div>'+
+  '<div style="font-size:11px;color:var(--text2)">امسح الكود أو أدخله يدوياً في "انضم للعبة"</div>'+
+  '<button onclick="copyCode(\''+H.code+'\')" style="background:var(--green-bg);color:var(--green);border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px">📋 نسخ الكود</button>'+
+  '</div>'+
+  // Players
+  '<div style="background:var(--accent-bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px">'+
+  '<div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px">🔗 خطوات الانضمام للاعبين</div>'+
+  '<div style="font-size:12px;color:var(--text2);line-height:2">'+
+  '① كل لاعب يفتح <strong>نفس الرابط</strong> على جهازه 🔗<br>'+
+  '② يختار <strong>مباشر</strong> ← <strong>انضم للعبة</strong> 📱<br>'+
+  '③ يمسح الـ QR أو يدخل الكود <strong style="color:var(--gold);font-family:monospace">'+H.code+'</strong> 🔢<br>'+
+  '④ ينتظر بدء المضيف ⏳</div>'+
+  '</div>'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'+
+  '<div style="font-size:14px;font-weight:700">المشاركون (<span id="pcount">'+pCount+'</span>)</div>'+
+  '<div id="pstatus" style="font-size:11px;color:var(--green)">في انتظار اللاعبين...</div></div>'+
+  '<div id="plist" style="min-height:60px;margin-bottom:14px">'+buildPlayerList()+'</div>'+
+  // Config
+  '<div class="bg" style="margin-bottom:14px">'+
+  '<div style="font-size:13px;color:var(--gold);font-weight:700;margin-bottom:10px">⚙️ إعداد المسابقة</div>'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">'+
+  '<div style="font-size:12px;color:var(--text)">الموضوعات'+(H.selcats.length>0?' <span style="color:var(--gold)">('+H.selcats.length+')</span>':'')+'</div>'+
+  '<div style="display:flex;gap:5px">'+
+  '<button onclick="selAllHCats()" style="background:var(--green-bg);color:var(--green);border:none;border-radius:6px;padding:4px 9px;font-size:11px;cursor:pointer;font-family:inherit">الكل</button>'+
+  '<button onclick="H.selcats=[];var ct=g(\'ct\');if(ct)ct.innerHTML=sHostRoom()" style="background:var(--red-bg);color:var(--red);border:none;border-radius:6px;padding:4px 9px;font-size:11px;cursor:pointer;font-family:inherit">مسح</button>'+
+  '</div></div>'+
+  '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:8px">';
+  for(var j=0;j<LC.length;j++)h+=catCard(LC[j],'multi');
+  h+='</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:12px">';
+  for(var k=0;k<CC.length;k++)h+=catCard(CC[k],'multi');
+  h+='</div><div style="display:flex;gap:8px;margin-bottom:12px">'+
+  '<div style="flex:1"><div style="font-size:11px;color:var(--text2);margin-bottom:5px">المستوى</div>'+
+  '<select onchange="H.lvl=this.value" style="padding:8px">'+
+  LVS.map(function(l){return'<option value="'+l.id+'"'+(H.lvl===l.id?' selected':'')+'>'+l.n+'</option>';}).join('')+
+  '</select></div>'+
+  '<div style="flex:1"><div style="font-size:11px;color:var(--text2);margin-bottom:5px">وقت السؤال</div>'+
+  '<select onchange="H.qdur=parseInt(this.value)" style="padding:8px">'+
+  ['10','15','20','30'].map(function(v){return'<option value="'+v+'"'+(H.qdur===parseInt(v)?' selected':'')+'>'+v+' ث</option>';}).join('')+
+  '</select></div>'+
+  '<div style="flex:1"><div style="font-size:11px;color:var(--text2);margin-bottom:5px">عدد الأسئلة</div>'+
+  '<select onchange="H.qcount=parseInt(this.value)" style="padding:8px">'+
+  ['5','10','15','20','25','30'].map(function(v){return'<option value="'+v+'"'+(H.qcount===parseInt(v)?' selected':'')+'>'+v+'</option>';}).join('')+
+  '</select></div></div></div>'+
+  // Custom Q toggle
+  '<div style="display:flex;align-items:center;gap:10px;background:var(--bg-card2);border-radius:10px;padding:10px 12px;margin-bottom:10px;border:1px solid var(--border)">'+
+  '<span style="font-size:18px">✏️</span>'+
+  '<div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--text)">أسئلة مخصصة'+(H.customQs.length>0?' <span style="background:var(--gold-bg);color:var(--gold);border-radius:100px;padding:1px 8px;font-size:11px">'+H.customQs.length+' سؤال</span>':' <span style="color:var(--text3);font-size:11px">لا يوجد</span>')+'</div>'+
+  '<div style="font-size:11px;color:var(--text3)">أضف أسئلتك الخاصة كبديل أو إضافة</div></div>'+
+  '<button onclick="showCustomQModal(\'host\')" style="background:var(--gold-bg);color:var(--gold);border:1.5px solid var(--gold);border-radius:9px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">إدارة ✏️</button>'+
+  '</div>'+
+  (H.selcats.length>0&&pCount>0?
+  '<button onclick="startLiveGame()" class="bgold" style="margin-bottom:0">🏁 ابدأ المسابقة ('+pCount+' لاعب)</button>':
+  '<div style="background:var(--bg-card2);border:1px dashed var(--border2);border-radius:10px;padding:12px;text-align:center;font-size:13px;color:var(--text3)">'+
+  (H.selcats.length===0?'📚 اختر موضوعاً واحداً على الأقل':'👥 في انتظار انضمام لاعب واحد على الأقل')+
+  '</div>')+
+  '</div>';
+  setTimeout(function(){renderHostQR();},100);
+  return h;
+}
+
+function renderHostQR(){
+  var qb=g('hqr');if(!qb||!H.code)return;
+  qb.innerHTML='';
+  // On HTTPS (Vercel): encode full URL so phone opens game directly on scan
+  // On file://: encode only code (phones can't open file:// links)
+  var isHttps=location.protocol==='https:';
+  var qrText=isHttps
+    ?(location.origin+location.pathname+'#join:'+H.code)
+    :H.code;
+  try{
+    new QRCode(qb,{
+      text:qrText,
+      width:200,height:200,
+      colorDark:'#1E2A3A',colorLight:'#FFFFFF',
+      correctLevel:isHttps?QRCode.CorrectLevel.M:QRCode.CorrectLevel.L
+    });
+  }catch(e){
+    qb.style.cssText='width:200px;height:200px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;color:#1E2A3A;font-size:36px;font-weight:700;border-radius:8px;font-family:monospace;letter-spacing:6px';
+    qb.textContent=H.code;
+  }
+}
+
+function buildPlayerList(){
+  var keys=Object.keys(H.players);
+  if(keys.length===0)return'<div style="color:var(--text3);font-size:13px;text-align:center;padding:14px">انتظار المشاركين... 🔄</div>';
+  return keys.map(function(id,i){
+    var p=H.players[id];
+    return'<div style="background:var(--bg-card);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:8px;margin-bottom:6px" class="su">'+
+    '<div style="width:28px;height:28px;border-radius:50%;background:'+GCS[i%GCS.length]+';display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">'+p.name[0]+'</div>'+
+    '<span style="font-size:14px;font-weight:700">'+p.name+'</span>'+
+    '<span style="margin-right:auto;font-size:11px;color:var(--green)">✓ متصل</span>'+
+    '</div>';
+  }).join('');
+}
+
+function sHostQ(){
+  var q=H.qs[H.qi];if(!q)return'';
+  var ci=CI(q._cat||'');
+  var pCount=Object.keys(H.players).length;
+  var answCount=Object.keys(H.players).filter(function(id){return H.players[id].answered;}).length;
+  var pct=Math.round((H.tl/H.qdur)*100);
+  var timerColor=H.tl<5?'var(--red)':H.tl<H.qdur/2?'var(--orange)':'var(--green)';
+  return'<div>'+
+  // Header
+  '<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">'+
+  '<span style="font-size:18px">'+ci.ic+'</span>'+
+  '<div style="flex:1">'+
+  '<div class="timer-bar"><div class="timer-fill" id="tfill" style="width:'+pct+'%;background:'+timerColor+'"></div></div></div>'+
+  '<div style="background:var(--bg-card);border-radius:8px;padding:4px 12px;font-size:22px;font-weight:700;color:'+timerColor+';min-width:40px;text-align:center;border:1px solid var(--border)" id="htd">'+H.tl+'</div>'+
+  '</div>'+
+  // Q counter
+  '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">'+
+  '<div style="font-size:12px;color:var(--gold)">سؤال '+(H.qi+1)+' من '+H.qs.length+'</div>'+
+  '<div style="font-size:12px;color:var(--green)">أجاب <span id="hac">'+answCount+'</span> / '+pCount+'</div>'+
+  '</div>'+
+  // Question
+  '<div class="host-q">'+q.question+'</div>'+
+  // Answers (host preview)
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+  q.options.map(function(opt,i){
+    return'<div class="host-ans" style="background:'+['#C0392B','#2980B9','#229954','#D68910'][i]+'">'+
+    '<span style="font-size:18px">'+SYMS[i]+'</span>'+
+    '<span style="font-size:14px">'+opt+'</span></div>';
+  }).join('')+
+  '</div>'+
+  // Answerers live feed
+  '<div id="hfeed" style="margin-top:12px"></div>'+
+  '</div>';
+}
+
+function sHostQRev(){
+  var q=H.qs[H.qi];if(!q)return'';
+  var pCount=Object.keys(H.players).length;
+  var answOrder=H.answOrder;
+  // Build scores
+  var scores=Object.keys(H.players).map(function(id,i){
+    return{id:id,name:H.players[id].name,score:H.players[id].score,correct:H.players[id].lastCorrect,pts:H.players[id].lastPts||0};
+  }).sort(function(a,b){return b.score-a.score});
+  var maxSc=scores.length>0?Math.max(1,scores[0].score):1;
+  var medals=['🥇','🥈','🥉'];
+  return'<div class="pop">'+
+  '<div style="text-align:center;margin-bottom:14px">'+
+  '<div style="font-size:13px;color:var(--gold);font-weight:700;margin-bottom:8px">الإجابة الصحيحة</div>'+
+  '<div style="background:var(--green-bg);border:2px solid var(--green);border-radius:10px;padding:12px;font-size:16px;font-weight:700;color:var(--green)">'+
+  ABCD[q.correct]+'. '+q.options[q.correct]+'</div></div>'+
+  // Ordered answerers
+  (answOrder.length>0?'<div class="bg" style="margin-bottom:14px">'+
+  '<div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:8px">ترتيب الإجابات الصحيحة ⚡</div>'+
+  answOrder.slice(0,5).map(function(id,i){
+    var p=H.players[id];if(!p)return'';
+    var pts=SPEED_PTS[Math.min(i,SPEED_PTS.length-1)];
+    return'<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">'+
+    '<span style="font-size:16px">'+(medals[i]||'#'+(i+1))+'</span>'+
+    '<span style="font-size:14px;font-weight:700;flex:1">'+p.name+'</span>'+
+    '<span style="background:var(--green-bg);color:var(--green);border-radius:100px;padding:3px 10px;font-size:12px;font-weight:700">+'+pts+' ★</span>'+
+    '</div>';
+  }).join('')+
+  '</div>':'<div style="background:#3A1A0A;border-radius:10px;padding:10px;text-align:center;font-size:13px;color:var(--red);margin-bottom:14px">لم يجب أحد بشكل صحيح!</div>')+
+  // Mini leaderboard
+  '<div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:8px">الترتيب الحالي 🏆</div>'+
+  scores.slice(0,8).map(function(p,i){
+    var barW=Math.round((p.score/maxSc)*100);
+    return'<div style="margin-bottom:8px">'+
+    '<div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">'+
+    '<span style="font-size:14px;min-width:22px">'+(medals[i]||i+1+'.')+'</span>'+
+    '<span style="font-size:13px;font-weight:700;flex:1">'+p.name+'</span>'+
+    '<span style="font-size:14px;font-weight:700;color:var(--gold)">'+p.score+'</span>'+
+    '</div>'+
+    '<div style="background:var(--bg-card2);border-radius:100px;height:5px;overflow:hidden">'+
+    '<div style="background:'+GCS[i%GCS.length]+';height:100%;width:'+barW+'%;border-radius:100px;transition:.6s ease"></div></div></div>';
+  }).join('')+
+  '<button onclick="nextLiveQ()" class="bgold" style="margin-top:14px">'+(H.qi<H.qs.length-1?'السؤال التالي ← ('+(H.qs.length-H.qi-1)+' متبقي)':'🏆 النتائج النهائية')+'</button>'+
+  '</div>';
+}
+
+function sHostFinal(){
+  var scores=Object.keys(H.players).map(function(id){
+    return{name:H.players[id].name,score:H.players[id].score,ok:H.players[id].okCount||0};
+  }).sort(function(a,b){return b.score-a.score});
+  var total=H.qs.length;
+  var medals=['🥇','🥈','🥉'];
+  // Build podium
+  var pod='';
+  if(scores.length>=2){
+    var podData=[];
+    if(scores[1])podData.push({p:scores[1],h:80,pos:2,m:'🥈'});
+    if(scores[0])podData.push({p:scores[0],h:110,pos:1,m:'🥇'});
+    if(scores[2])podData.push({p:scores[2],h:60,pos:3,m:'🥉'});
+    pod='<div class="pod">'+podData.map(function(item){
+      return'<div class="pod-col">'+
+      '<div style="font-size:13px;font-weight:700;color:var(--text);max-width:70px;text-align:center;word-break:break-word">'+item.p.name+'</div>'+
+      '<div style="font-size:20px">'+item.m+'</div>'+
+      '<div class="pod-box" style="width:70px;height:'+item.h+'px;background:'+GCS[(item.pos-1)%GCS.length]+'">'+item.p.score+'</div>'+
+      '</div>';
+    }).join('')+'</div>';
+  }
+  return'<div style="text-align:center">'+
+  '<div class="bi" style="font-size:50px;margin-bottom:8px">🏆</div>'+
+  '<h2 style="font-size:22px;font-weight:700;color:var(--gold);margin-bottom:4px">انتهت المسابقة!</h2>'+
+  pod+
+  '<div style="text-align:right;margin-top:14px">'+
+  scores.map(function(p,i){
+    var pct=Math.round((p.ok/Math.max(1,total))*100);
+    return'<div style="background:var(--bg-card);border-radius:10px;padding:11px;display:flex;align-items:center;gap:9px;margin-bottom:7px;'+(i===0?'border:1.5px solid var(--gold)':'')+'">'+
+    '<span style="font-size:19px;min-width:24px">'+(medals[i]||i+1+'.')+'</span>'+
+    '<div style="flex:1"><div style="font-weight:700">'+p.name+'</div><div style="font-size:11px;color:var(--text2)">'+p.ok+' صحيح / '+total+' ('+pct+'%)</div></div>'+
+    '<div style="font-size:18px;font-weight:700;color:'+(i===0?'var(--gold)':'#DDE6FF')+'">'+p.score+'</div></div>';
+  }).join('')+
+  '</div>'+
+  '<button onclick="resetLive()" class="bgold" style="margin-top:12px;margin-bottom:8px">مسابقة جديدة 🔄</button>'+
+  '<button onclick="GT(\'live\')" class="bdark" style="margin-top:7px">العودة</button></div>';
+}
+
+// ─────────────────────────────────────────
+// PLAYER SCREENS
+// ─────────────────────────────────────────
+function sPlayerJoin(){
+  var code=P.code||'';
+  // Check if in-app browser
+  var _ua=navigator.userAgent||'';
+  var _isInApp=/FBAN|FBAV|Instagram|Line|Twitter|MicroMessenger|Telegram|TelegramBrowser/.test(_ua)||location.protocol==='content:';
+  var _isBrave=!!(navigator.brave&&navigator.brave.isBrave)||/Brave/.test(_ua);
+  var _browserWarn=_isBrave?
+    '<div style="background:#FFF7ED;border:1.5px solid #F59E0B;border-radius:12px;padding:12px 14px;margin-bottom:14px">'+
+    '<div style="font-size:13px;font-weight:700;color:#92400E;margin-bottom:6px">⚠️ Brave يحجب الاتصال المباشر</div>'+
+    '<div style="font-size:12px;color:#78350F;line-height:2">'+
+    'متصفح Brave يحجب WebRTC افتراضياً<br>'+
+    '<strong>الحل ①:</strong> اضغط 🛡️ Shields في شريط العنوان ← أوقف تشغيله<br>'+
+    '<strong>الحل ②:</strong> افتح الملف في Chrome أو Firefox بدلاً من Brave</div>'+
+    '</div>':
+    _isInApp?
+    '<div style="background:#FEF3C7;border:1.5px solid #F59E0B;border-radius:12px;padding:12px 14px;margin-bottom:14px;direction:rtl">'+
+    '<div style="font-size:13px;font-weight:700;color:#92400E;margin-bottom:6px">⚠️ متصفح التطبيق لا يدعم الاتصال</div>'+
+    '<div style="font-size:12px;color:#78350F;line-height:1.8">'+
+    'أنت تستخدم متصفح داخل تطبيق (تيليغرام / واتساب)<br>'+
+    '<strong>الحل:</strong> افتح الملف في Chrome أو Safari:<br>'+
+    '① اضغط ⋮ أو ... في أعلى المتصفح<br>'+
+    '② اختر "فتح في Chrome" أو "فتح في المتصفح"</div>'+
+    '</div>':'';
+  return'<div>'+_browserWarn+
+  '<div style="text-align:center;margin-bottom:20px">'+
+  '<div style="font-size:44px;margin-bottom:8px">📱</div>'+
+  '<h3 style="font-size:17px;color:var(--gold);margin-bottom:4px">انضم للمسابقة</h3>'+
+  '<div style="font-size:12px;color:var(--text2)">Oyuna katıl</div></div>'+
+  '<div class="bg" style="margin-bottom:14px">'+
+  '<label style="font-size:12px;color:var(--text2);display:block;margin-bottom:6px">اسمك</label>'+
+  '<input id="pjn" type="text" placeholder="اكتب اسمك..." value="'+S.name+'" oninput="S.name=this.value;P.name=this.value" style="margin-bottom:12px"/>'+
+  '<label style="font-size:12px;color:var(--text2);display:block;margin-bottom:6px">كود الغرفة (6 أرقام)</label>'+
+  '<input id="pjc" type="text" maxlength="6" placeholder="مثال: 847291" value="'+code+'" oninput="P.code=this.value" style="text-align:center;letter-spacing:6px;font-size:22px;font-weight:700;font-family:monospace;margin-bottom:12px"/>'+
+  '<div id="pjerr" style="color:var(--red);font-size:12px;min-height:16px;margin-bottom:8px"></div>'+
+  '<button onclick="joinLiveRoom()" class="bgold">انضم الآن 🚀</button>'+
+  '</div>'+
+  '<div class="bg">'+
+  '<div style="font-size:12px;color:var(--text2);margin-bottom:6px">💡 اطلب كود الغرفة من المضيف أو امسح الـ QR</div>'+
+  '</div></div>';
+}
+
+function sPlayerLobby(){
+  return'<div style="text-align:center;padding:20px 0">'+
+  '<div style="font-size:50px;margin-bottom:12px" class="pulse">⏳</div>'+
+  '<h3 style="font-size:18px;font-weight:700;color:var(--gold);margin-bottom:6px">مرحباً '+P.name+'!</h3>'+
+  '<div style="font-size:14px;color:var(--text2);margin-bottom:6px">في انتظار المضيف للبدء...</div>'+
+  '<div class="tr" style="text-align:center;margin-bottom:20px">Başlaması bekleniyor</div>'+
+  '<div class="bg" style="margin-bottom:14px">'+
+  '<div style="font-size:12px;color:var(--text2);margin-bottom:8px">كود الغرفة</div>'+
+  '<div class="code-box">'+P.code+'</div></div>'+
+  '<div id="plob_pl" style="text-align:right">'+buildPlyrLobby()+'</div>'+
+  '</div>';
+}
+
+function buildPlyrLobby(){
+  if(!P.players||P.players.length===0)return'<div style="color:var(--text3);text-align:center;font-size:13px">لا يزال في انتظار لاعبين آخرين...</div>';
+  return'<div style="font-size:12px;color:var(--text2);margin-bottom:8px">المشاركون ('+P.players.length+'):</div>'+
+  P.players.map(function(pl,i){
+    return'<div style="background:var(--bg-card);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:8px;margin-bottom:5px">'+
+    '<div style="width:26px;height:26px;border-radius:50%;background:'+GCS[i%GCS.length]+';display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">'+pl[0]+'</div>'+
+    '<span style="font-size:13px">'+pl+'</span>'+(pl===P.name?'<span style="margin-right:auto;font-size:10px;color:var(--green)">أنت</span>':'')+
+    '</div>';
+  }).join('');
+}
+
+function sPlayerQ(){
+  var q=P.currentQ;if(!q)return'<div style="text-align:center;padding:40px 0">جارٍ تحميل السؤال...</div>';
+  var pct=Math.round((P.tl/P.qdur)*100);
+  var timerColor=P.tl<5?'var(--red)':P.tl<P.qdur/2?'var(--orange)':'var(--green)';
+  return'<div>'+
+  // Header bar
+  '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">'+
+  '<div style="background:var(--bg-card);border-radius:7px;padding:4px 10px;font-size:12px;color:var(--text2)">'+P.qi+' / '+P.totalQ+'</div>'+
+  '<div style="flex:1;background:var(--bg-card);border-radius:100px;height:7px;overflow:hidden"><div style="background:'+timerColor+';height:100%;width:'+pct+'%;border-radius:100px;transition:width 1s linear" id="ptfill"></div></div>'+
+  '<div style="background:var(--bg-card);border-radius:8px;padding:4px 12px;font-size:20px;font-weight:700;color:'+timerColor+';min-width:38px;text-align:center;border:1px solid var(--border)" id="ptd">'+P.tl+'</div>'+
+  '</div>'+
+  // Score
+  '<div style="display:flex;justify-content:space-between;margin-bottom:12px">'+
+  '<div style="font-size:13px;color:var(--gold)">★ '+P.score+'</div>'+
+  '<div style="font-size:13px;color:var(--text2)">المرتبة: '+P.rank+'</div></div>'+
+  // Question text
+  '<div class="bg" style="margin-bottom:14px;min-height:80px;display:flex;align-items:center;justify-content:center">'+
+  '<p style="font-size:16px;line-height:1.9;text-align:center">'+q.question+'</p></div>'+
+  // Kahoot-style buttons
+  '<div class="ans-grid">'+
+  q.options.map(function(opt,i){
+    return'<button id="pb'+i+'" onclick="playerAnswer('+i+')" class="ans-btn '+ANS_CL[i]+(P.answered?' dim':'')+'">'+
+    '<span class="sym">'+SYMS[i]+'</span>'+
+    '<span style="font-size:13px;font-weight:700">'+opt+'</span></button>';
+  }).join('')+
+  '</div>'+
+  (P.answered?'<div style="text-align:center;color:var(--text2);font-size:13px;margin-top:12px;animation:pulse .6s ease infinite">⏳ في انتظار المضيف...</div>':'')+
+  '</div>';
+}
+
+function sPlayerFb(){
+  var r=P.lastResult;if(!r)return'';
+  var ok=r.correct;
+  return'<div style="text-align:center;padding:10px 0" class="pop">'+
+  '<div style="font-size:60px;margin-bottom:12px" class="bi">'+(ok?'🎯':'❌')+'</div>'+
+  '<h2 style="font-size:22px;font-weight:700;color:'+(ok?'var(--green)':'var(--red)')+';margin-bottom:8px">'+(ok?rnd(ER):rnd(EW))+'</h2>'+
+  (ok?'<div style="background:var(--green-bg);border:1.5px solid var(--green);border-radius:12px;padding:14px;margin:12px 0">'+
+  '<div style="font-size:13px;color:var(--green);margin-bottom:4px">المرتبة: '+r.position+'</div>'+
+  '<div style="font-size:32px;font-weight:700;color:var(--green)">+ '+r.pts+' نقطة 🚀</div>'+
+  '<div style="font-size:13px;color:var(--green);margin-top:4px">'+rnd(MOTIV_OK)+'</div></div>':
+  '<div style="background:#300F0F;border:1.5px solid var(--red);border-radius:12px;padding:14px;margin:12px 0">'+
+  '<div style="font-size:16px;color:var(--red)">'+r.explanation+'</div>'+
+  '<div style="font-size:13px;color:#FF7070;margin-top:6px">'+rnd(MOTIV_WR)+'</div></div>')+
+  '<div class="bg" style="margin-top:12px">'+
+  '<div style="font-size:12px;color:var(--text2);margin-bottom:4px">مجموع نقاطك</div>'+
+  '<div style="font-size:28px;font-weight:700;color:var(--gold)">'+P.score+'</div>'+
+  '<div style="font-size:13px;color:var(--text2);margin-top:4px">المرتبة '+P.rank+'</div></div>'+
+  '<div style="color:var(--text2);font-size:13px;margin-top:14px" class="pulse">⏳ في انتظار السؤال التالي...</div>'+
+  '</div>';
+}
+
+function sPlayerFinal(){
+  return'<div style="text-align:center;padding:10px 0">'+
+  '<div class="bi" style="font-size:56px;margin-bottom:12px">'+(P.rank===1?'🏆':P.rank===2?'🥈':P.rank===3?'🥉':'🎖️')+'</div>'+
+  '<h2 style="font-size:22px;font-weight:700;color:var(--gold);margin-bottom:6px">انتهت المسابقة!</h2>'+
+  '<h3 style="font-size:18px;color:var(--text);margin-bottom:16px">'+P.name+'</h3>'+
+  '<div class="bg" style="margin-bottom:16px">'+
+  '<div style="display:flex;justify-content:space-around;align-items:center">'+
+  '<div><div style="font-size:36px;font-weight:700;color:var(--gold)">'+P.score+'</div><div style="font-size:11px;color:var(--text2)">نقطة</div></div>'+
+  '<div style="width:1px;background:var(--border);height:44px"></div>'+
+  '<div><div style="font-size:36px;font-weight:700;color:var(--green)">#'+P.rank+'</div><div style="font-size:11px;color:var(--text2)">مرتبة</div></div>'+
+  '</div></div>'+
+  '<div style="font-size:16px;margin-bottom:16px">'+(P.rank<=3?'أنت في المنصة! 🎉':'أحسنت — استمر للمرة القادمة! 💪')+'</div>'+
+  '<button onclick="resetPlayer()" class="bgold" style="margin-bottom:8px">العب مجدداً 🔄</button>'+
+  '<button onclick="GT(\'live\')" class="bdark" style="margin-top:7px">الصفحة الرئيسية</button></div>';
+}
+
+
+// ════════════════════════════════════════════
+// CUSTOM QUESTIONS MANAGER
+// ════════════════════════════════════════════
+function showCustomQModal(mode){
+  var mq=(mode==='host'||mode==='group')?mode:'host';
+  window._cqMode=mq;
+  var src=mq==='host'?H.customQs:COMP.customQs;
+  var m=g('mod');if(!m)return;
+  m.style.display='block';
+  m.innerHTML=buildCustomQModal(mq,src);
+}
+
+function buildCustomQModal(mode,qs){
+  var mq=mode==='host'?'host':'group';
+  var useChecked=(mq==='host'?H.useCustom:COMP.useCustom);
+  var qLen=qs&&qs.length?qs.length:0;
+  
+  var qList='';
+  if(qs&&qs.length){
+    for(var qi=0;qi<qs.length;qi++){
+      var q=qs[qi];
+      var optHtml='';
+      for(var oi=0;oi<q.options.length;oi++){
+        var isC=oi===q.correct;
+        optHtml+='<div style="font-size:12px;padding:3px 8px;border-radius:6px;margin-bottom:3px;background:'+(isC?'var(--green-bg)':'')+'">'+
+        '<span style="font-weight:700;color:'+(isC?'var(--green)':'var(--text3)')+'">'+['أ','ب','ج','د'][oi]+'. </span>'+
+        SEC.esc(q.options[oi])+(isC?' <span style="color:var(--green);font-size:10px">✓</span>':'')+
+        '</div>';
+      }
+      qList+='<div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px;position:relative">'+
+      '<div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;padding-left:32px">'+SEC.esc(q.question)+'</div>'+
+      optHtml+
+      '<button onclick="delCQ('+qi+')" style="position:absolute;top:8px;left:6px;background:var(--red-bg);color:var(--red);border:1px solid #FECACA;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;font-family:inherit">×</button>'+
+      '</div>';
+    }
+  } else {
+    qList='<div style="text-align:center;padding:16px;color:var(--text3);font-size:13px">لا توجد أسئلة مضافة بعد</div>';
+  }
+  
+  // Store mode in global for the inline handlers
+  window._cqMode=mq;
+  
+  return'<div class="modal-bg" onclick="if(event.target===this)cm()">'+
+  '<div class="modal" style="max-width:460px">'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">'+
+  '<div><div style="font-size:16px;font-weight:700;color:var(--text)">✏️ أسئلة مخصصة</div>'+
+  '<div style="font-size:11px;color:var(--text3)">أضف أسئلتك الخاصة</div></div>'+
+  '<button onclick="cm()" style="background:none;border:none;color:var(--text3);font-size:24px;cursor:pointer;line-height:1;padding:4px">×</button>'+
+  '</div>'+
+  '<div style="display:flex;align-items:center;gap:10px;background:var(--bg-card2);border-radius:10px;padding:12px;margin-bottom:14px;border:1px solid var(--border)">'+
+  '<input type="checkbox" id="useCustomCb" onchange="toggleUseCustom()" '+(useChecked?'checked':'')+' style="width:18px;height:18px;cursor:pointer;accent-color:var(--gold)"/>'+
+  '<div><div style="font-size:13px;font-weight:700">استخدم أسئلتي المخصصة'+(qLen>0?' ('+qLen+' سؤال)':'')+'</div>'+
+  '<div style="font-size:11px;color:var(--text3)">عند التفعيل تُستخدم أسئلتك مع أسئلة AI أو بدلاً عنها</div></div>'+
+  '</div>'+
+  '<div style="background:var(--accent-bg);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px">'+
+  '<div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px">➕ إضافة سؤال جديد</div>'+
+  '<textarea id="cqQ" placeholder="نص السؤال..." style="margin-bottom:8px"></textarea>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px">'+
+  '<input id="cqA" type="text" placeholder="الخيار أ"/>'+
+  '<input id="cqB" type="text" placeholder="الخيار ب"/>'+
+  '<input id="cqC" type="text" placeholder="الخيار ج"/>'+
+  '<input id="cqD" type="text" placeholder="الخيار د"/>'+
+  '</div>'+
+  '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">'+
+  '<label style="font-size:12px;color:var(--text2);white-space:nowrap">الإجابة الصحيحة:</label>'+
+  '<select id="cqCor" style="flex:1;padding:8px"><option value="0">أ</option><option value="1">ب</option><option value="2">ج</option><option value="3">د</option></select>'+
+  '</div>'+
+  '<input id="cqEx" type="text" placeholder="شرح الإجابة (اختياري)" style="margin-bottom:10px"/>'+
+  '<button onclick="addCustomQ()" class="bgold" style="font-size:13px;padding:10px">إضافة السؤال ✓</button>'+
+  '</div>'+
+  '<div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px">الأسئلة المضافة ('+qLen+')</div>'+
+  '<div id="cqList" style="max-height:280px;overflow-y:auto">'+qList+'</div>'+
+  '<div style="display:flex;gap:8px;margin-top:14px">'+
+  '<button onclick="cm()" class="bgold" style="flex:2">حفظ وإغلاق ✓</button>'+
+  (qLen>0?'<button onclick="clearCQ()" class="bred" style="flex:1;font-size:13px">مسح الكل</button>':'')+
+  '</div>'+
+  '</div></div>';
+}
+
+
+function addCustomQ(){
+  var mode=window._cqMode||'host';
+  var qEl=g('cqQ'),aEl=g('cqA'),bEl=g('cqB'),cEl=g('cqC'),dEl=g('cqD'),corEl=g('cqCor'),exEl=g('cqEx');
+  var q=(qEl?qEl.value:'').trim();
+  var opts=[(aEl?aEl.value:'').trim(),(bEl?bEl.value:'').trim(),(cEl?cEl.value:'').trim(),(dEl?dEl.value:'').trim()];
+  var cor=corEl?parseInt(corEl.value):0;
+  var ex=(exEl?exEl.value:'').trim();
+  if(!q||opts.some(function(o){return!o;})){toast('⚠️ أكمل السؤال والخيارات الأربعة');return;}
+  var newQ={question:q,options:opts,correct:cor,explanation:ex,_cat:'custom'};
+  if(mode==='host'){H.customQs.push(newQ);}else{COMP.customQs.push(newQ);}
+  var src=mode==='host'?H.customQs:COMP.customQs;
+  var m=g('mod');if(m){m.innerHTML=buildCustomQModal(mode,src);}
+  toast('✓ تم إضافة السؤال ('+(src.length)+' إجمالاً)');
+}
+
+function delCQ(idx){
+  var mode=window._cqMode||'host';
+  if(mode==='host')H.customQs.splice(idx,1);else COMP.customQs.splice(idx,1);
+  var src=mode==='host'?H.customQs:COMP.customQs;
+  var m=g('mod');if(m){m.innerHTML=buildCustomQModal(mode,src);}
+}
+
+function clearCQ(){
+  var mode=window._cqMode||'host';
+  if(mode==='host')H.customQs=[];else COMP.customQs=[];
+  var m=g('mod');if(m){m.innerHTML=buildCustomQModal(mode,[]);}
+}
+
+function toggleUseCustom(){
+  var mode=window._cqMode||'host';
+  var cb=g('useCustomCb');var val=cb?cb.checked:false;
+  if(mode==='host')H.useCustom=val;else COMP.useCustom=val;
+}
+
+
+// ════════════════════════════════════════════════════════════
+// PARTICIPANTS & DISTRIBUTION SYSTEM
+// ════════════════════════════════════════════════════════════
+var GCS_NAMES=['🔴 الفريق الأحمر','🔵 الفريق الأزرق','🟢 الفريق الأخضر','🟣 الفريق البنفسجي','🟡 الفريق الذهبي','🩵 الفريق السماوي','🟠 الفريق البرتقالي','🌸 الفريق الوردي'];
+var DIST_NUM=2;
+var DIST_MODE='random';
+
+function sPart(){
+  var count=PARTICIPANTS.length;
+  var canDist=count>=2;
+  var partList='';
+  if(count>0){
+    partList='<div style="margin-bottom:14px">';
+    for(var i=0;i<PARTICIPANTS.length;i++){
+      partList+='<div style="display:flex;align-items:center;gap:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:7px">'+
+      '<div style="width:32px;height:32px;border-radius:50%;background:'+GCS[i%GCS.length]+';display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0">'+(i+1)+'</div>'+
+      '<div style="flex:1;font-size:14px;font-weight:600;color:var(--text)">'+SEC.esc(PARTICIPANTS[i])+'</div>'+
+      '<button onclick="removePart('+i+')" style="background:var(--red-bg);color:var(--red);border:1px solid #FECACA;border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:inherit">✕</button>'+
+      '</div>';
+    }
+    partList+='</div>';
+  }
+  var distHtml='';
+  if(canDist){
+    var modes=[{id:'random',icon:'🎲',label:'عشوائي',sub:'خلط تلقائي'},{id:'balanced',icon:'⚖️',label:'متوازن',sub:'توزيع متساوٍ'}];
+    var numBtns=[2,3,4].map(function(n){
+      var pp=Math.ceil(count/n);
+      var sel=DIST_NUM===n;
+      return'<div onclick="setDistNum('+n+')" style="flex:1;background:'+(sel?'var(--purple)':'var(--bg-card)')+';border-radius:10px;padding:12px 6px;cursor:pointer;border:2px solid '+(sel?'var(--purple)':'var(--border)')+';text-align:center;transition:.15s">'+
+      '<div style="font-size:24px;font-weight:800;color:'+(sel?'#fff':'var(--text)')+'">' +n+'</div>'+
+      '<div style="font-size:10px;color:'+(sel?'rgba(255,255,255,.7)':'var(--text3)')+';margin-top:3px">~'+pp+' أشخاص</div>'+
+      '</div>';
+    }).join('');
+    var modeBtns='';
+    for(var mi2=0;mi2<modes.length;mi2++){
+      var mm2=modes[mi2];var msel2=DIST_MODE===mm2.id;
+      var mbg=msel2?'var(--purple)':'var(--bg-card)';
+      var mbd=msel2?'var(--purple)':'var(--border)';
+      var mcl=msel2?'#fff':'var(--text)';
+      modeBtns+='<div onclick="setDistMode(this)" data-id="'+mm2.id+'" style="flex:1;background:'+mbg+';border:1.5px solid '+mbd+';border-radius:9px;padding:9px;cursor:pointer;text-align:center;font-size:12px;font-weight:700;color:'+mcl+';transition:.15s">'+mm2.icon+' '+mm2.label+'<div style="font-size:10px;opacity:.7;margin-top:2px">'+mm2.sub+'</div></div>';
+    }
+    distHtml='<div style="background:linear-gradient(135deg,var(--purple-bg),var(--blue-bg));border:1.5px solid var(--purple);border-radius:14px;padding:16px;margin-top:8px">'+
+    '<div style="font-size:14px;font-weight:700;color:var(--purple);margin-bottom:3px">🎲 توزيع على مجموعات</div>'+
+    '<div style="font-size:11px;color:var(--text2);margin-bottom:14px">اختر عدد المجموعات وطريقة التوزيع</div>'+
+    '<div style="font-size:12px;color:var(--text2);font-weight:700;margin-bottom:8px">عدد المجموعات</div>'+
+    '<div style="display:flex;gap:8px;margin-bottom:14px">'+numBtns+'</div>'+
+    '<div style="font-size:12px;color:var(--text2);font-weight:700;margin-bottom:8px">طريقة التوزيع</div>'+
+    '<div style="display:flex;gap:8px;margin-bottom:14px">'+modeBtns+'</div>'+
+    '<button onclick="distributeGroups()" style="background:var(--purple);color:#fff;border:none;border-radius:11px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;width:100%;font-family:inherit;box-shadow:0 4px 16px rgba(124,58,237,.3)">🎲 وزّع '+count+' مشارك على '+DIST_NUM+' مجموعات</button>'+
+    '</div>';
+  }
+  return'<div>'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">'+
+  '<div><h3 style="font-size:16px;font-weight:700;color:var(--text)">👥 قائمة المشاركين</h3>'+
+  '<div style="font-size:11px;color:var(--text3)">Katılımcı listesi</div></div>'+
+  (count>0?'<button onclick="clearAllParts()" style="background:var(--red-bg);color:var(--red);border:1px solid #FECACA;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit">مسح الكل</button>':'')+
+  '</div>'+
+  '<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow)">'+
+  '<div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px">➕ إضافة مشارك</div>'+
+  '<div style="display:flex;gap:8px;margin-bottom:10px">'+
+  '<input id="partInput" type="text" placeholder="اسم المشارك..." onkeydown="partEnter(event)" style="flex:1"/>'+
+  '<button onclick="addPart()" style="background:var(--gold);color:var(--bg-card);border:none;border-radius:9px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">+ إضافة</button>'+
+  '</div>'+
+  '<div style="font-size:11px;color:var(--text3);margin-bottom:6px">أو أضف عدة أسماء دفعة واحدة — كل اسم في سطر منفصل</div>'+
+  '<textarea id="partBulk" placeholder="أحمد&#10;محمد&#10;سارة&#10;فاطمة&#10;..." style="margin-bottom:8px;height:80px;font-size:13px"></textarea>'+
+  '<button onclick="addBulk()" style="background:var(--accent-bg);color:var(--accent);border:1.5px solid var(--accent);border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;width:100%">📋 إضافة الجميع دفعة واحدة</button>'+
+  '</div>'+
+  (count>0?'<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">'+
+  '<div style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:100px;padding:4px 14px;font-size:13px;font-weight:700;color:var(--gold)">'+count+' مشارك</div>'+
+  '<div style="font-size:11px;color:var(--text3)">مضاف حتى الآن</div>'+
+  '</div>':
+  '<div style="text-align:center;padding:18px 0;color:var(--text3)"><div style="font-size:34px;margin-bottom:6px">👤</div><div style="font-size:13px">أضف المشاركين أولاً</div></div>')+
+  partList+distHtml+
+  '</div>';
+}
+
+function addPart(){
+  var inp=g('partInput');
+  var name=SEC.sanitizeName(inp?inp.value:'');
+  if(!name){if(inp){inp.style.borderColor='var(--red)';setTimeout(function(){inp.style.borderColor='';},1000);}return;}
+  if(PARTICIPANTS.indexOf(name)>=0){toast('⚠️ الاسم موجود مسبقاً');return;}
+  if(PARTICIPANTS.length>=100){toast('⚠️ الحد الأقصى 100 مشارك');return;}
+  PARTICIPANTS.push(name);
+  if(inp){inp.value='';inp.focus();}
+  var ct=g('ct');if(ct)ct.innerHTML=sPart();
+}
+
+function addBulk(){
+  var bulk=g('partBulk');
+  if(!bulk||!bulk.value.trim())return;
+  var lines=bulk.value.split('\n');
+  var added=0,skipped=0;
+  for(var i=0;i<lines.length;i++){
+    var name=SEC.sanitizeName(lines[i].trim());
+    if(!name)continue;
+    if(PARTICIPANTS.indexOf(name)>=0){skipped++;continue;}
+    if(PARTICIPANTS.length>=100)break;
+    PARTICIPANTS.push(name);added++;
+  }
+  bulk.value='';
+  var ct=g('ct');if(ct)ct.innerHTML=sPart();
+  toast('✓ أضيف '+added+' مشارك'+(skipped>0?' — '+skipped+' مكرر تم تجاهله':''));
+}
+
+function partEnter(e){if(e.key==='Enter')addPart();}
+function setDistMode(el){DIST_MODE=el.dataset?el.dataset.id:el;var ct=g('ct');if(ct)ct.innerHTML=sPart();}
+function setDistNum(n){DIST_NUM=n;var ct=g('ct');if(ct)ct.innerHTML=sPart();}
+function removePart(idx){
+  PARTICIPANTS.splice(idx,1);
+  var ct=g('ct');if(ct)ct.innerHTML=sPart();
+}
+
+function clearAllParts(){
+  if(confirm&&!confirm('هل تريد حذف كل المشاركين؟'))return;
+  PARTICIPANTS=[];
+  var ct=g('ct');if(ct)ct.innerHTML=sPart();
+}
+
+function distributeGroups(){
+  if(PARTICIPANTS.length<2){toast('⚠️ أضف مشاركين أولاً');return;}
+  var n=DIST_NUM||2;
+  var pool=PARTICIPANTS.slice();
+  if(DIST_MODE==='random'){
+    for(var i=pool.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1));
+      var tmp=pool[i];pool[i]=pool[j];pool[j]=tmp;
+    }
+  }
+  var groups=[];
+  for(var gi=0;gi<n;gi++)groups.push([]);
+  for(var pi=0;pi<pool.length;pi++)groups[pi%n].push(pool[pi]);
+  showDistPreview(groups);
+}
+
+function showDistPreview(groups){
+  var m=g('mod');if(!m)return;
+  m.style.display='block';
+  var groupHtml=groups.map(function(members,i){
+    var gname=GCS_NAMES[i]||('الفريق '+(i+1));
+    return'<div style="background:var(--bg-card);border:1.5px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px">'+
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'+
+    '<div style="width:34px;height:34px;border-radius:50%;background:'+GCS[i%GCS.length]+';display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">'+members.length+'</div>'+
+    '<div style="font-weight:700;color:var(--text)">'+gname+'</div>'+
+    '<div style="font-size:11px;color:var(--text3);margin-right:auto">'+members.length+' مشارك</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:5px">'+
+    members.map(function(nm){return'<span style="background:var(--bg-card2);border:1px solid var(--border);border-radius:100px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--text)">'+SEC.esc(nm)+'</span>';}).join('')+
+    '</div></div>';
+  }).join('');
+  var gData=JSON.stringify(groups);
+  m.innerHTML='<div class="modal-bg" onclick="if(event.target===this)cm()">'+
+  '<div class="modal pop" style="max-width:460px">'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">'+
+  '<div><div style="font-size:16px;font-weight:700;color:var(--text)">🎲 معاينة التوزيع</div>'+
+  '<div style="font-size:11px;color:var(--text3)">'+groups.length+' مجموعات | '+PARTICIPANTS.length+' مشارك</div></div>'+
+  '<button onclick="cm()" style="background:none;border:none;color:var(--text3);font-size:24px;cursor:pointer;line-height:1;padding:4px">×</button>'+
+  '</div>'+
+  '<div style="max-height:360px;overflow-y:auto;margin-bottom:14px">'+groupHtml+'</div>'+
+  '<div style="display:flex;gap:8px;margin-bottom:8px">'+
+  '<button onclick="confirmDist('+gData+')" class="bgold" style="flex:2">✅ تأكيد وإنشاء المجموعات</button>'+
+  '<button onclick="distributeGroups()" class="bdark" style="flex:1;font-size:13px">🔄 إعادة</button>'+
+  '</div>'+
+  '<button onclick="cm()" class="bdark" style="font-size:13px">إلغاء</button>'+
+  '</div></div>';
+}
+
+function confirmDist(groups){
+  GRP=GRP.filter(function(gr){return!gr._auto;});
+  for(var i=0;i<groups.length;i++){
+    if(!groups[i]||groups[i].length===0)continue;
+    var gname=GCS_NAMES[i]||('الفريق '+(i+1));
+    GRP.push({n:gname,code:genCode(),members:groups[i],s:0,ok:0,played:0,c:GCS[i%GCS.length],_auto:true});
+  }
+  saveGrp();cm();GT('groups');
+  toast('✅ تم إنشاء '+groups.length+' مجموعات بنجاح! 🎉');
+}
+
+// ═══════════════════════════════════════════
+// PEERJS - HOST
+// ═══════════════════════════════════════════
+function initHostPeer(){
+  if(typeof Peer==='undefined'){showPeerError();return;}
+  try{
+    var peerId='LGv2-'+H.code; // Deterministic so players can connect; security via challenge-response
+    var _isHTTPS=location.protocol==='https:';
+    H.peer=new Peer(peerId,{debug:0,secure:_isHTTPS,config:{iceServers:[
+      {urls:'stun:stun.l.google.com:19302'},
+      {urls:'stun:stun1.l.google.com:19302'},
+      {urls:'stun:stun2.l.google.com:19302'},
+      {urls:'stun:stun3.l.google.com:19302'},
+      {urls:'stun:stun4.l.google.com:19302'},
+      {urls:'stun:stun.cloudflare.com:3478'},
+      {urls:'stun:stun.relay.metered.ca:80'},
+      {urls:'turn:global.relay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
+      {urls:'turn:global.relay.metered.ca:80?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
+      {urls:'turn:global.relay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
+      {urls:'turn:global.relay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}
+    ],iceCandidatePoolSize:10}});
+    H.peer.on('open',function(id){H._peerId=id;});
+    H.peer.on('connection',handlePlayerConn);
+    H.peer.on('error',function(err){
+      if(err.type==='unavailable-id'){H.code=genLiveCode();H.token=SEC.generateSessionToken();show('host_room');setTimeout(initHostPeer,200);}
+      else if(err.type!=='peer-unavailable'){toast('خطأ في الاتصال');}
+    });
+  }catch(e){showPeerError();}
+}
+
+function handlePlayerConn(conn){
+  // Enforce max players
+  if(Object.keys(H.conns).length>=SEC.MAX_PLAYERS){
+    try{conn.send({t:'kicked',reason:'full'});}catch(e){}
+    setTimeout(function(){try{conn.close();}catch(e){}},200);
+    return;
+  }
+  // Rate limit: max 3 new connections per second from any source
+  if(!SEC.rateOk('hostConn',3,1000)){
+    try{conn.send({t:'kicked',reason:'rate'});}catch(e){}
+    return;
+  }
+  conn.on('open',function(){
+    H.conns[conn.peer]=conn;
+    H.connStates[conn.peer]={auth:false,challenge:null,joinTime:Date.now(),msgCount:0};
+    updateHostLobby(); // Refresh count immediately on connection
+    // Issue challenge — player must prove they have the session token
+    var challenge=SEC.generateChallenge();
+    H.connStates[conn.peer].challenge=challenge;
+    try{conn.send({t:'challenge',c:challenge});}catch(e){}
+    conn.on('data',function(data){handleHostData(conn,data);});
+    conn.on('close',function(){
+      delete H.players[conn.peer];
+      delete H.conns[conn.peer];
+      delete H.connStates[conn.peer];
+      updateHostLobby();
+    });
+    // Auto-kick if not authenticated within 10s
+    setTimeout(function(){
+      if(H.connStates[conn.peer]&&!H.connStates[conn.peer].auth){
+        try{conn.send({t:'kicked',reason:'auth_timeout'});conn.close();}catch(e){}
+        delete H.conns[conn.peer];delete H.connStates[conn.peer];
+      }
+    },10000);
+  });
+}
+
+function handleHostData(conn,data){
+  if(!data||typeof data!=='object')return;
+  var state=H.connStates[conn.peer];
+  if(!state)return;
+  // Per-connection message rate limit (50 msgs/10s)
+  state.msgCount=(state.msgCount||0)+1;
+  if(!SEC.rateOk('msg_'+conn.peer,50,10000)){
+    try{conn.send({t:'kicked',reason:'flood'});conn.close();}catch(e){}
+    return;
+  }
+
+  // ── Step 1: handle challenge response (pre-auth) ──────────────
+  if(data.t==='join_auth'){
+    if(state.auth)return; // already authed
+    if(!data.name||!data.resp||!state.challenge)return;
+    var pname=SEC.sanitizeName(data.name||'لاعب');
+    SEC.verifyChallenge(H.token,state.challenge,pname,data.resp).then(function(valid){
+      if(!valid){
+        try{conn.send({t:'kicked',reason:'auth_fail'});}catch(e){}
+        delete H.conns[conn.peer];delete H.connStates[conn.peer];
+        return;
+      }
+      state.auth=true;state.name=pname;
+      H.players[conn.peer]={name:pname,score:0,answered:false,lastCorrect:false,lastPts:0,okCount:0};
+      var playerList=Object.values(H.players).map(function(p){return p.name;});
+      bcast({t:'lobby',players:playerList});
+      updateHostLobby();
+      try{conn.send({t:'joined',name:pname,players:playerList});}catch(e){}
+    }).catch(function(){
+      try{conn.send({t:'kicked',reason:'auth_error'});}catch(e){}
+    });
+    return;
+  }
+
+  // ── All subsequent messages require authentication ────────────
+  if(!state.auth)return;
+
+  if(data.t==='answer'&&H.phase==='question'){
+    var p=H.players[conn.peer];if(!p||p.answered)return;
+    // Validate answer index
+    var idx=parseInt(data.idx);
+    if(isNaN(idx)||idx<0||idx>3)return;
+    p.answered=true;
+    p.answerTime=(typeof data.time==='number'&&data.time>0)?data.time:Date.now();
+    p.chosenIdx=idx;
+    var all=Object.keys(H.players).every(function(id){return H.players[id].answered;});
+    updateAnswerFeed();
+    if(all){clearInterval(H.timerInterval);revealAnswer();}
+  }
+}
+
+function bcast(msg){
+  if(!msg||!SEC.validateHostMsg(msg))return;
+  Object.keys(H.conns).forEach(function(id){
+    try{if(H.conns[id]&&H.conns[id].open)H.conns[id].send(msg);}catch(e){}
+  });
+}
+
+function updateHostLobby(){
+  var pc=g('pcount'),pl=g('plist');
+  var pCount=Object.keys(H.players).length;
+  if(pc)pc.textContent=pCount;
+  if(pl)pl.innerHTML=buildPlayerList();
+  var ct=g('ct');if(ct&&H.phase==='setup')ct.innerHTML=sHostRoom();
+}
+
+function updateAnswerFeed(){
+  var feed=g('hfeed');if(!feed)return;
+  var count=Object.keys(H.players).filter(function(id){return H.players[id].answered;}).length;
+  var total=Object.keys(H.players).length;
+  var hac=g('hac');if(hac)hac.textContent=count;
+  var names=Object.keys(H.players).filter(function(id){return H.players[id].answered;}).map(function(id){return H.players[id].name;});
+  feed.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:6px">'+
+  names.map(function(n,i){return'<span style="background:var(--green-bg);border:1px solid var(--green);border-radius:100px;padding:4px 10px;font-size:12px;color:var(--green)" class="pop">✓ '+n+'</span>';}).join('')+
+  '</div>';
+}
+
+async function startLiveGame(){
+  if(H.selcats.length===0&&!H.useCustom)return;
+  H.phase='loading';H.qs=[];
+  show('loading');
+  // If using only custom questions
+  if(H.useCustom&&H.customQs.length>0){
+    H.qs=H.customQs.slice();
+  }
+  // Fetch AI questions for selected cats
+  if(H.selcats.length>0){
+    for(var i=0;i<H.selcats.length;i++){
+      try{var qs=await FQ(H.selcats[i],H.lvl);for(var j=0;j<qs.length;j++){qs[j]._cat=H.selcats[i];}H.qs=H.qs.concat(qs);}
+      catch(e){var fb=FBQ(H.selcats[i]);for(var k=0;k<fb.length;k++){fb[k]._cat=H.selcats[i];}H.qs=H.qs.concat(fb);}
+    }
+    // Mix in custom if enabled
+    if(H.useCustom&&H.customQs.length>0){
+      H.qs=H.qs.concat(H.customQs);
+    }
+  }
+  // Shuffle & trim to qcount
+  for(var a=H.qs.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1));var tmp=H.qs[a];H.qs[a]=H.qs[b];H.qs[b]=tmp;}
+  H.qs=H.qs.slice(0,H.qcount);
+  H.qi=-1;
+  bcast({t:'game_start',total:H.qs.length});
+  setTimeout(function(){nextLiveQ();},500);
+}
+
+function nextLiveQ(){
+  H.qi++;
+  if(H.qi>=H.qs.length){endLiveGame();return;}
+  H.phase='question';H.tl=H.qdur;H.answOrder=[];
+  // Reset players
+  Object.keys(H.players).forEach(function(id){
+    H.players[id].answered=false;H.players[id].chosenIdx=-1;H.players[id].answerTime=0;
+  });
+  var q=H.qs[H.qi];
+  bcast({t:'question',qi:H.qi,total:H.qs.length,question:q.question,options:q.options,qdur:H.qdur,tr:q.tr||''});
+  show('host_q');
+  H.timerInterval=setInterval(function(){
+    H.tl--;
+    var td=g('htd'),tf=g('tfill');
+    var timerColor=H.tl<5?'var(--red)':H.tl<H.qdur/2?'var(--orange)':'var(--green)';
+    if(td){td.textContent=H.tl;td.style.color=timerColor;}
+    if(tf){tf.style.width=Math.round((H.tl/H.qdur)*100)+'%';tf.style.background=timerColor;}
+    if(H.tl<=0){clearInterval(H.timerInterval);revealAnswer();}
+  },1000);
+}
+
+function revealAnswer(){
+  H.phase='reveal';var q=H.qs[H.qi];
+  // Build answer order (correct answers sorted by time)
+  var corrects=Object.keys(H.players).filter(function(id){
+    return H.players[id].answered&&H.players[id].chosenIdx===q.correct;
+  }).sort(function(a,b){return H.players[a].answerTime-H.players[b].answerTime;});
+  H.answOrder=corrects;
+  // Award points
+  var speedPts=SPEED_PTS;
+  corrects.forEach(function(id,i){
+    var pts=speedPts[Math.min(i,speedPts.length-1)];
+    H.players[id].score+=pts;H.players[id].lastCorrect=true;H.players[id].lastPts=pts;H.players[id].okCount=(H.players[id].okCount||0)+1;
+  });
+  Object.keys(H.players).forEach(function(id){
+    if(corrects.indexOf(id)<0){H.players[id].lastCorrect=false;H.players[id].lastPts=0;}
+  });
+  // Build rank map
+  var sorted=Object.keys(H.players).sort(function(a,b){return H.players[b].score-H.players[a].score;});
+  var rankMap={};sorted.forEach(function(id,i){rankMap[id]=i+1;});
+  // Send reveal to each player
+  Object.keys(H.conns).forEach(function(id){
+    try{
+      var p=H.players[id];if(!p)return;
+      var pos=corrects.indexOf(id);
+      H.conns[id].send({
+        t:'reveal',correct:q.correct,myCorrect:p.lastCorrect,
+        pts:p.lastPts||0,position:pos>=0?pos+1:'-',
+        score:p.score,rank:rankMap[id],explanation:q.explanation||'',
+        leaderboard:sorted.slice(0,5).map(function(sid){return{name:H.players[sid].name,score:H.players[sid].score};})
+      });
+    }catch(e){}
+  });
+  show('host_qrev');
+}
+
+function endLiveGame(){
+  H.phase='final';
+  var sorted=Object.keys(H.players).sort(function(a,b){return H.players[b].score-H.players[a].score;});
+  var rankMap={};sorted.forEach(function(id,i){rankMap[id]=i+1;});
+  Object.keys(H.conns).forEach(function(id){
+    try{H.conns[id].send({t:'final',rank:rankMap[id]||'-',score:H.players[id]?H.players[id].score:0});}catch(e){}
+  });
+  show('host_final');
+}
+
+function resetLive(){
+  if(H.peer){try{H.peer.destroy();}catch(e){}}
+  H={peer:null,code:'',conns:{},players:{},qs:[],qi:-1,phase:'setup',selcats:[],lvl:'medium',qdur:20,qcount:10,answOrder:[],timerInterval:null,tl:20};
+  GT('live');
+}
+
+function showPeerError(){
+  toast('تعذّر تحميل نظام الاتصال. تأكد من الاتصال بالإنترنت.');
+}
+
+// ═══════════════════════════════════════════
+// PEERJS - PLAYER
+// ═══════════════════════════════════════════
+function joinLiveRoom(){
+  var pjn=g('pjn'),pjc=g('pjc'),pjerr=g('pjerr');
+  // Detect in-app browsers that block WebRTC
+  var ua=navigator.userAgent||'';
+  var isInApp=/FBAN|FBAV|Instagram|Line|Twitter|MicroMessenger|Telegram|TelegramBrowser/.test(ua);
+  var isContent=location.protocol==='content:'||location.protocol==='file:';
+  if(isInApp||isContent){
+    if(pjerr){
+      pjerr.style.color='var(--orange)';
+      pjerr.innerHTML='⚠️ افتح الملف في <strong>Chrome أو Safari</strong> مباشرةً<br><span style="font-size:11px">متصفح التطبيق لا يدعم الاتصال المباشر</span>';
+    }
+    return;
+  }
+  // Brave browser: WebRTC may be blocked by Shields
+  var isBrave=!!(navigator.brave&&navigator.brave.isBrave)||/Brave/.test(ua);
+  if(isBrave&&pjerr){
+    pjerr.style.color='var(--orange)';
+    pjerr.innerHTML='⚠️ Brave يحجب الاتصال — اضغط <strong>اتصال على أي حال</strong> أدناه أو فعّل WebRTC في الإعدادات';
+  }
+  var name=SEC.sanitizeName(pjn?pjn.value:S.name);
+  var inputCode=SEC.sanitizeCode(pjc?pjc.value:P.code);
+  if(!name){if(pjerr)pjerr.textContent='أدخل اسمك أولاً';return;}
+  if(!SEC.rateOk('plrJoin',20,60000)){if(pjerr)pjerr.textContent='محاولات كثيرة جداً — انتظر دقيقة';return;}
+  if(inputCode.length!==6){if(pjerr)pjerr.textContent='الكود يجب أن يكون 6 أرقام';return;}
+
+  // Token always empty now — security via challenge-response only
+  var token='';
+
+  P.name=name;P.code=inputCode;P.token=token;S.name=name;P.score=0;P.rank='-';P.phase='join';
+  if(pjerr)pjerr.textContent='جارٍ الاتصال... 🔒';
+  if(typeof Peer==='undefined'){if(pjerr)pjerr.textContent='خطأ: مكتبة الاتصال غير محملة';return;}
+  try{
+    if(P.peer){try{P.peer.destroy();}catch(e){}}
+    P.peer=new Peer({debug:0,secure:location.protocol==='https:',config:{iceServers:[
+      {urls:'stun:stun.l.google.com:19302'},
+      {urls:'stun:stun1.l.google.com:19302'},
+      {urls:'stun:stun2.l.google.com:19302'},
+      {urls:'stun:stun3.l.google.com:19302'},
+      {urls:'stun:stun4.l.google.com:19302'},
+      {urls:'stun:stun.cloudflare.com:3478'},
+      {urls:'stun:stun.relay.metered.ca:80'},
+      {urls:'turn:global.relay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
+      {urls:'turn:global.relay.metered.ca:80?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
+      {urls:'turn:global.relay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
+      {urls:'turn:global.relay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}
+    ],iceCandidatePoolSize:10}});
+    P.peer.on('open',function(){
+      // We don't know the host peer ID directly anymore (it has a random suffix)
+      // We broadcast to the host via the discovery peer ID which still contains the code
+      P.conn=P.peer.connect('LGv2-'+inputCode,{reliable:true,serialization:'json',config:{sdpSemantics:'unified-plan'}});
+      P.conn.on('open',_waitForChallenge);
+      P.conn.on('data',handlePlayerMsg);
+      P.conn.on('error',function(e){
+        var el=g('pjerr');
+        if(el){el.style.color='var(--red)';el.innerHTML='❌ '+(e.type==='peer-unavailable'?'الغرفة غير موجودة — تأكد أن المضيف فتح اللعبة وأن الكود صحيح':'خطأ في الاتصال: '+e.type);}
+      });
+      P.conn.on('close',function(){if(P.phase!=='final')toast('انقطع الاتصال بالمضيف');});
+      setTimeout(function(){if(P.phase==='join'){var el=g('pjerr');if(el)el.textContent='تعذّر الاتصال — تأكد أن المضيف فتح اللعبة وأن الكود صحيح';}},12000);
+    });
+    P.peer.on('error',function(e){var el=g('pjerr');if(el)el.textContent='خطأ في الاتصال'+(e.type?' ('+e.type+')':'');});
+  }catch(e){if(pjerr)pjerr.textContent='خطأ في إنشاء الاتصال';}
+}
+
+function _waitForChallenge(){
+  // Will be handled by handlePlayerMsg on challenge message
+  // Just acknowledge connection is open
+  if(g('pjerr'))g('pjerr').textContent='متصل — في انتظار التحقق 🔒';
+}
+
+function _doOldAuth(){
+  // Fallback for group join (no challenge needed)
+  if(P.conn&&P.conn.open)P.conn.send({t:'join',name:SEC.sanitizeName(P.name)});
+}
+
+function handlePlayerMsg(data){
+  if(!data||typeof data!=='object'||!data.t)return;
+  if(!SEC.validateHostMsg(data))return;
+
+  // Kicked by host
+  if(data.t==='kicked'){
+    var kr={full:'الغرفة ممتلئة',rate:'محاولات كثيرة',auth_fail:'رمز القبول خاطئ — امسح QR من جديد',auth_timeout:'انتهت مهلة التحقق',flood:'حُظرت بسبب إرسال كثير'};
+    toast('❌ '+(kr[data.reason]||'تم رفض الاتصال'));
+    clearInterval(P.timer);P.phase='join';show('player_join');return;
+  }
+
+  // Challenge from host — prove we have the session token
+  if(data.t==='challenge'){
+    if(!data.c)return;
+    var tok=P.token||'0'.repeat(64);
+    SEC.solveChallenge(tok,data.c,P.name).then(function(resp){
+      if(P.conn&&P.conn.open)P.conn.send({t:'join_auth',name:P.name,resp:resp});
+    });
+    return;
+  }
+  if(data.t==='joined'){P.phase='lobby';P.players=[P.name];show('player_lobby');}
+  if(data.t==='lobby'){P.players=data.players||[];var pl=g('plob_pl');if(pl)pl.innerHTML=buildPlyrLobby();}
+  if(data.t==='game_start'){P.totalQ=data.total||10;P.qi=0;toast('بدأت المسابقة! 🚀',1500);}
+  if(data.t==='question'){
+    P.qi=data.qi+1;P.totalQ=data.total;P.currentQ={question:data.question,options:data.options,tr:data.tr};
+    P.answered=false;P.qdur=data.qdur||20;P.tl=data.qdur||20;P.phase='question';
+    show('player_q');
+    clearInterval(P.timer);
+    P.timer=setInterval(function(){
+      P.tl--;
+      var td=g('ptd'),tf=g('ptfill');
+      var tc=P.tl<5?'var(--red)':P.tl<P.qdur/2?'var(--orange)':'var(--green)';
+      if(td){td.textContent=P.tl;td.style.color=tc;}
+      if(tf){tf.style.width=Math.round((P.tl/P.qdur)*100)+'%';tf.style.background=tc;}
+      if(P.tl<=0){clearInterval(P.timer);}
+    },1000);
+  }
+  if(data.t==='reveal'){
+    clearInterval(P.timer);
+    P.lastResult={correct:data.myCorrect,pts:data.pts,position:data.position,explanation:data.explanation,leaderboard:data.leaderboard};
+    P.score=data.score;P.rank=data.rank;P.phase='feedback';
+    show('player_fb');
+  }
+  if(data.t==='final'){P.score=data.score;P.rank=data.rank;P.phase='final';show('player_final');}
+}
+
+function playerAnswer(idx){
+  if(P.answered||P.phase!=='question')return;
+  if(!SEC.rateOk('plrAns',4,5000))return;
+  idx=parseInt(idx);if(isNaN(idx)||idx<0||idx>3)return;
+  P.answered=true;
+  var btn=g('pb'+idx);
+  if(btn){btn.style.transform='scale(1.05)';btn.style.boxShadow='0 0 0 4px #fff';}
+  if(P.conn&&P.conn.open)P.conn.send({t:'answer',idx:idx,time:Date.now()});
+  // Dim other buttons
+  for(var i=0;i<4;i++){if(i!==idx){var b=g('pb'+i);if(b)b.classList.add('dim');}}
+  var ct=g('ct');if(ct){
+    var aw=ct.querySelector('.ans-btn:not(.dim)');
+    // Show waiting message
+    var wt=document.createElement('div');
+    wt.style.cssText='text-align:center;color:var(--text2);font-size:13px;margin-top:12px';
+    wt.className='pulse';wt.textContent='⏳ في انتظار المضيف...';
+    ct.appendChild(wt);
+  }
+}
+
+function resetPlayer(){
+  clearInterval(P.timer);
+  if(P.conn){try{P.conn.close();}catch(e){}}
+  if(P.peer){try{P.peer.destroy();}catch(e){}}
+  P={peer:null,conn:null,code:'',name:S.name,score:0,rank:'-',phase:'join',players:[],currentQ:null,answered:false,totalQ:0,qi:0};
+  show('player_join');
+}
+
+// ═══════════════════════════════════════════
+// GROUPS MODALS
+// ═══════════════════════════════════════════
+function showCrtGrp(){
+  var m=g('mod');if(!m)return;m.style.display='block';
+  m.innerHTML='<div class="modal-bg" onclick="if(event.target===this)cm()"><div class="modal pop">'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">'+
+  '<h4 style="font-size:15px;color:var(--gold)">إنشاء مجموعة</h4>'+
+  '<button onclick="cm()" style="background:none;border:none;color:var(--text2);font-size:22px;cursor:pointer;line-height:1">×</button></div>'+
+  '<label style="font-size:12px;color:var(--text2);display:block;margin-bottom:5px">اسم المجموعة</label>'+
+  '<input id="gn" type="text" placeholder="مثال: فريق النجوم" style="margin-bottom:10px"/>'+
+  '<label style="font-size:12px;color:var(--text2);display:block;margin-bottom:5px">اسم المنشئ</label>'+
+  '<input id="gcr" type="text" placeholder="اسمك" value="'+S.name+'" style="margin-bottom:14px"/>'+
+  '<button onclick="createGrp()" class="bgold">إنشاء وعرض الكود</button>'+
+  '</div></div>';
+}
+function cm(){var m=g('mod');if(m)m.style.display='none';}
+function createGrp(){
+  var gn=g('gn'),gcr=g('gcr');
+  var name=sanitizeName(gn?gn.value:'');var creator=sanitizeName(gcr?gcr.value:S.name);
+  if(!name)return;
+  var code=genCode();
+  GRP.push({n:name,code:code,members:[creator||'مجهول'],s:0,ok:0,played:0,c:GCS[GRP.length%GCS.length]});
+  saveGrp();cm();showQR(GRP.length-1);var ct=g('ct');if(ct)ct.innerHTML=sGrp();
+}
+function showQR(idx){
+  var grp=GRP[idx];if(!grp)return;var m=g('mod');if(!m)return;
+  m.style.display='block';
+  m.innerHTML='<div class="modal-bg" onclick="if(event.target===this)cm()"><div class="modal pop" style="text-align:center">'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">'+
+  '<div style="display:flex;align-items:center;gap:8px">'+
+  '<div style="width:30px;height:30px;border-radius:50%;background:'+grp.c+';display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px">'+grp.n[0]+'</div>'+
+  '<span style="font-weight:700;font-size:14px">'+grp.n+'</span></div>'+
+  '<button onclick="cm()" style="background:none;border:none;color:var(--text2);font-size:22px;cursor:pointer;line-height:1">×</button></div>'+
+  '<div id="qrbox" style="background:#fff;padding:12px;border-radius:10px;display:inline-block;margin-bottom:12px"></div>'+
+  '<div class="code-box" style="margin-bottom:12px">'+grp.code+'</div>'+
+  '<button onclick="copyCode(\''+grp.code+'\')" class="bgreen" style="margin-bottom:8px">📋 نسخ الكود</button>'+
+  '<button onclick="cm()" class="bdark">إغلاق</button>'+
+  '</div></div>';
+  setTimeout(function(){
+    var qb=g('qrbox');if(!qb)return;
+    var grpQrText=location.protocol==='https:'
+    ?(location.origin+location.pathname+'#join:'+grp.code)
+    :grp.code;
+  try{
+    new QRCode(qb,{
+      text:grpQrText,
+      width:200,height:200,
+      colorDark:'#1E2A3A',colorLight:'#FFFFFF',
+      correctLevel:location.protocol==='https:'?QRCode.CorrectLevel.M:QRCode.CorrectLevel.L
+    });
+  }catch(e){
+    qb.style.cssText='width:200px;height:200px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;color:#1E2A3A;font-size:36px;font-weight:700;border-radius:8px;font-family:monospace;letter-spacing:6px';
+    qb.textContent=grp.code;
+  }
+  },100);
+}
+function showShareCode(idx){
+  var grp=GRP[idx];if(!grp)return;var m=g('mod');if(!m)return;
+  m.style.display='block';
+  m.innerHTML='<div class="modal-bg" onclick="if(event.target===this)cm()"><div class="modal pop" style="text-align:center">'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">'+
+  '<div style="font-size:14px;font-weight:700;color:var(--gold)">مشاركة الكود</div>'+
+  '<button onclick="cm()" style="background:none;border:none;color:var(--text2);font-size:22px;cursor:pointer">×</button></div>'+
+  '<div style="font-size:13px;color:var(--text);margin-bottom:14px;line-height:1.7">أرسل لأفراد <strong style="color:'+grp.c+'">'+grp.n+'</strong></div>'+
+  '<div class="code-box" style="margin-bottom:12px">'+grp.code+'</div>'+
+  '<button onclick="copyCode(\''+grp.code+'\')" class="bgreen" style="margin-bottom:8px">📋 نسخ الكود</button>'+
+  '<button onclick="showQR('+idx+');var ct=g(\'ct\');if(ct)ct.innerHTML=sGrp()" class="bdark" style="margin-bottom:8px">📱 QR كود</button>'+
+  '<button onclick="cm()" class="bdark">إغلاق</button></div></div>';
+}
+function copyCode(code){
+  try{navigator.clipboard.writeText(code).then(function(){toast('✓ تم نسخ الكود: '+code);}).catch(function(){toast('الكود: '+code);});}
+  catch(e){toast('الكود: '+code);}
+}
+function joinByCode(){
+  var jc=g('jc'),jmsg=g('jmsg');var code=sanitizeCode(jc?jc.value:'');
+  if(code.length!==6||isNaN(code)){if(jmsg){jmsg.style.color='var(--red)';jmsg.textContent='الكود يجب أن يكون 6 أرقام';}return;}
+  var found=null;
+  for(var i=0;i<GRP.length;i++){if(GRP[i].code===code){found=GRP[i];break;}}
+  if(!found){if(jmsg){jmsg.style.color='var(--red)';jmsg.textContent='الكود غير موجود';}return;}
+  var name=S.name||'ضيف';
+  if(found.members.indexOf(name)<0){found.members.push(name);saveGrp();}
+  if(jmsg){jmsg.style.color='var(--green)';jmsg.textContent='✓ انضممت لـ '+found.n;}
+  if(jc)jc.value='';
+  setTimeout(function(){var ct=g('ct');if(ct)ct.innerHTML=sGrp();},700);
+}
+function delGrp(i){GRP.splice(i,1);saveGrp();var ct=g('ct');if(ct)ct.innerHTML=sGrp();}
+
+// ═══════════════════════════════════════════
+// HOST MULTI-CAT HELPERS
+// ═══════════════════════════════════════════
+function toggleHCat(id){var i=H.selcats.indexOf(id);if(i>=0)H.selcats.splice(i,1);else H.selcats.push(id);var ct=g('ct');if(ct)ct.innerHTML=sHostRoom();}
+function selAllHCats(){H.selcats=AC().map(function(c){return c.id;});var ct=g('ct');if(ct)ct.innerHTML=sHostRoom();}
+
+// ═══════════════════════════════════════════
+// SOLO GAME LOGIC
+// ═══════════════════════════════════════════
+function selC(id){S.cat=id;var ct=g('ct');if(ct)ct.innerHTML=sCat();}
+function selL(id){S.lvl=id;var ct=g('ct');if(ct)ct.innerHTML=sLvl();}
+async function goSolo(){
+  if(!S.cat||!S.lvl)return;
+  S.qi=0;S.score=0;S.ok=0;S.ans=false;S.tab='playing';
+  show('loading');
+  try{S.qs=await FQ(S.cat,S.lvl);}catch(e){S.qs=FBQ(S.cat);}
+  S.qs=S.qs.slice(0,S.qcount||10);
+  show('playing');
+}
+async function startGrpGame(){
+  if((SELCATS.length===0&&!COMP.useCustom)||!S.lvl||GRP.length<2)return;
+  COMP.grps=GRP.map(function(_,i){return i;});
+  COMP.sc={};COMP.okC={};COMP.grps.forEach(function(_,i){COMP.sc[i]=0;COMP.okC[i]=0;});
+  COMP.cur=0;COMP.qi=0;S.ans=false;S.tab='compplay';
+  show('loading');
+  var allQs=[];
+  if(COMP.useCustom&&COMP.customQs&&COMP.customQs.length>0){
+    allQs=COMP.customQs.slice();
+  }
+  for(var i=0;i<SELCATS.length;i++){
+    try{var qs=await FQ(SELCATS[i],S.lvl);qs.forEach(function(q){q._cat=SELCATS[i];});allQs=allQs.concat(qs);}
+    catch(e){var fb=FBQ(SELCATS[i]);fb.forEach(function(q){q._cat=SELCATS[i];});allQs=allQs.concat(fb);}
+  }
+  for(var a=allQs.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1));var tmp=allQs[a];allQs[a]=allQs[b];allQs[b]=tmp;}
+  var qc=COMP.qcount||10;
+  COMP.qs=allQs.slice(0,qc);
+  show('compplay');
+}
+// ═══════════════════════════════════════════
+// QUESTION FETCH & FALLBACK
+// ═══════════════════════════════════════════
+async function FQ(cat,lvl){
+  if(!rateOk('api',12,30000))throw new Error('rate-limit');
+  var p='معلم متخصص. ضع 5 أسئلة اختيار من متعدد عن: '+CP_D[cat]+'. المستوى: '+LV_D[lvl]+'.\nأجب بـ JSON فقط:\n[{"question":"نص السؤال","tr":"Türkçe çeviri","options":["أ","ب","ج","د"],"correct":0,"explanation":"شرح قصير"}]\ncorrect من 0-3.';
+  var r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1400,messages:[{role:'user',content:p}]})});
+  var d=await r.json();
+  return JSON.parse(d.content[0].text.replace(/```json|```/g,'').trim());
+}
+function FBQ(cat){
+  var F={
+    religion:[{question:'كم عدد سور القرآن الكريم؟',tr:'Kuran kaç sureden oluşur?',options:['110','114','120','108'],correct:1,explanation:'القرآن 114 سورة'},{question:'أول سورة في القرآن؟',tr:'İlk sure?',options:['البقرة','الفاتحة','آل عمران','النساء'],correct:1,explanation:'الفاتحة'},{question:'كم ركناً للإسلام؟',tr:'Kaç şart?',options:['4','5','6','7'],correct:1,explanation:'خمسة أركان'},{question:'من بنى الكعبة؟',tr:'Kabeyi kim inşa etti?',options:['نوح','موسى','إبراهيم','عيسى'],correct:2,explanation:'إبراهيم عليه السلام'},{question:'في أي شهر نزل القرآن؟',tr:'Hangi ayda?',options:['رجب','شعبان','رمضان','محرم'],correct:2,explanation:'رمضان المبارك'}],
+    history:[{question:'متى فتح محمد الفاتح القسطنطينية؟',tr:'Fetih ne zaman?',options:['1453','1389','1571','1492'],correct:0,explanation:'عام 1453م'},{question:'من مؤسس الدولة العثمانية؟',tr:'Osmanlıyı kim kurdu?',options:['أورخان','عثمان الأول','سليمان','محمد الفاتح'],correct:1,explanation:'عثمان الأول'},{question:'متى اكتشف كولومبوس أمريكا؟',tr:'Kolomb ne zaman?',options:['1488','1492','1498','1502'],correct:1,explanation:'1492م'},{question:'أين نشأت الحضارة الفرعونية؟',tr:'Nerede?',options:['العراق','سوريا','مصر','اليمن'],correct:2,explanation:'وادي النيل'},{question:'من قاد المسلمين في بدر؟',tr:'Kim yönetti?',options:['عمر','أبو بكر','النبي ﷺ','علي'],correct:2,explanation:'النبي محمد ﷺ'}],
+    politics:[{question:'كم دولة في الأمم المتحدة؟',tr:'BM üye sayısı?',options:['180','193','200','175'],correct:1,explanation:'193 دولة'},{question:'أين مقر الأمم المتحدة؟',tr:'BM nerede?',options:['جنيف','لندن','نيويورك','واشنطن'],correct:2,explanation:'نيويورك'},{question:'ما عملة السعودية؟',tr:'Suudi para birimi?',options:['دينار','درهم','ريال','دولار'],correct:2,explanation:'الريال'},{question:'مقر الاتحاد الأوروبي؟',tr:'AB merkezi?',options:['باريس','برلين','بروكسل','أمستردام'],correct:2,explanation:'بروكسل'},{question:'كم دولة في الاتحاد الأوروبي؟',tr:'AB üye sayısı?',options:['25','27','30','22'],correct:1,explanation:'27 دولة'}],
+    geography:[{question:'أطول نهر في العالم؟',tr:'En uzun nehir?',options:['الأمازون','النيل','المسيسيبي','الغانج'],correct:1,explanation:'النيل 6650كم'},{question:'أعلى جبل في العالم؟',tr:'En yüksek dağ?',options:['K2','إيفرست','كليمنجارو','مون بلان'],correct:1,explanation:'إيفرست 8848م'},{question:'عاصمة أستراليا؟',tr:'Avustralya başkenti?',options:['سيدني','ملبورن','كانبيرا','بريزبن'],correct:2,explanation:'كانبيرا'},{question:'أين البرازيل؟',tr:'Brezilya hangi kıta?',options:['أفريقيا','آسيا','أمريكا الشمالية','أمريكا الجنوبية'],correct:3,explanation:'أمريكا الجنوبية'},{question:'أكبر دولة مساحة؟',tr:'En büyük ülke?',options:['الصين','كندا','الولايات المتحدة','روسيا'],correct:3,explanation:'روسيا'}],
+    science:[{question:'من اخترع الهاتف؟',tr:'Telefonu kim icat etti?',options:['إديسون','بيل','تسلا','ماركوني'],correct:1,explanation:'غراهام بيل'},{question:'الرمز الكيميائي للذهب؟',tr:'Altının sembolü?',options:['Go','Gd','Au','Ag'],correct:2,explanation:'Au'},{question:'من اكتشف الجاذبية؟',tr:'Yerçekimini kim keşfetti?',options:['أينشتاين','غاليليو','نيوتن','كوبرنيكوس'],correct:2,explanation:'نيوتن'},{question:'سرعة الضوء؟',tr:'Işık hızı?',options:['200,000 كم/ث','300,000 كم/ث','400,000 كم/ث','150,000 كم/ث'],correct:1,explanation:'300,000 كم/ث'},{question:'أصغر وحدة في الكمبيوتر؟',tr:'En küçük birim?',options:['بايت','كيلوبايت','بت','ميغابايت'],correct:2,explanation:'البت'}],
+    sports:[{question:'كم مرة فازت البرازيل بكأس العالم؟',tr:'Brezilya kaç kez?',options:['4','5','3','6'],correct:1,explanation:'5 مرات'},{question:'أولمبياد 2024 أين؟',tr:'2024 Olimpiyatları?',options:['لندن','باريس','طوكيو','لوس أنجلوس'],correct:1,explanation:'باريس'},{question:'كم لاعباً في كرة القدم؟',tr:'Futbolda kaç oyuncu?',options:['10','11','12','9'],correct:1,explanation:'11 لاعب'},{question:'من يلعب في برنابيو؟',tr:'Bernabeu kimin?',options:['برشلونة','باريس','ريال مدريد','بايرن'],correct:2,explanation:'ريال مدريد'},{question:'الأولمبياد كل كم سنة؟',tr:'Olimpiyat kaç yılda bir?',options:['2','3','4','5'],correct:2,explanation:'كل 4 سنوات'}],
+    persons:[
+      {question:'من اخترع الهاتف؟',tr:'Telefonu kim icat etti?',options:['توماس إديسون','ألكسندر غراهام بيل','نيكولا تسلا','ماركوني'],correct:1,explanation:'غراهام بيل اخترع الهاتف عام 1876',exptr:'Graham Bell 1876'},
+      {question:'أول رئيس للولايات المتحدة؟',tr:'İlk ABD başkanı?',options:['أبراهام لينكولن','جون آدامز','جورج واشنطن','توماس جيفرسون'],correct:2,explanation:'جورج واشنطن أول رئيس أمريكي 1789',exptr:'George Washington 1789'},
+      {question:'من اكتشف قانون الجاذبية؟',tr:'Yerçekimini kim keşfetti?',options:['أينشتاين','غاليليو','إسحاق نيوتن','هوكينغ'],correct:2,explanation:'إسحاق نيوتن اكتشف قانون الجاذبية 1687',exptr:'Isaac Newton 1687'},
+      {question:'من أسس شركة Apple؟',tr:'Apple kim kurdu?',options:['بيل غيتس','ستيف جوبز','إيلون ماسك','جيف بيزوس'],correct:1,explanation:'ستيف جوبز أسس Apple عام 1976',exptr:'Steve Jobs 1976'},
+      {question:'من طور نظرية النسبية؟',tr:'Görelilik teorisini kim geliştirdi?',options:['نيوتن','ماكس بلانك','ألبرت أينشتاين','نيلز بور'],correct:2,explanation:'ألبرت أينشتاين طور نظرية النسبية 1905',exptr:'Albert Einstein 1905'}
+    ],
+    spelling:[{question:'أيّ كتابة صحيحة؟',tr:'Hangi yazım doğru?',options:['إمرأة','امرأة','امراة','إمراة'],correct:1,explanation:'امرأة'},{question:'ما الفعل المضارع من "كتب"؟',tr:'Şimdiki zaman?',options:['كاتب','مكتوب','يكتب','كتابة'],correct:2,explanation:'يكتب'},{question:'أيّ الكلمات بها همزة وصل؟',tr:'Hangi kelimede hemze var?',options:['إبراهيم','أحمد','استغفر','أكل'],correct:2,explanation:'استغفر: همزة وصل'},{question:'جمع كلمة "كتاب"؟',tr:'Kitabın çoğulu?',options:['كتابات','كتب','كاتبون','مكتوبات'],correct:1,explanation:'كُتُب'},{question:'ما تأنيث "مدير"؟',tr:'Müdirrenin dişil hali?',options:['مديرة','مديرات','مديري','إدارة'],correct:0,explanation:'مديرة'}],
+    vocab:[{question:'معنى "الإباء"؟',tr:'İba kelimesinin anlamı?',options:['الكرم','الشجاعة','رفض الضيم','الصبر'],correct:2,explanation:'رفض الهوان'},{question:'مرادف "سعيد"؟',tr:'Mutlu eş anlamlısı?',options:['حزين','غاضب','مسرور','خائف'],correct:2,explanation:'مسرور'},{question:'ضد "الغنى"؟',tr:'Zenginliğin zıddı?',options:['الجمال','الفقر','القوة','الصحة'],correct:1,explanation:'الفقر'},{question:'معنى "عَتِيق"؟',tr:'Atik kelimesinin anlamı?',options:['جديد','قديم','سريع','ثقيل'],correct:1,explanation:'قديم أو أصيل'},{question:'مرادف "ضخم"؟',tr:'Kocaman eş anlamlısı?',options:['صغير','هائل','خفيف','رفيع'],correct:1,explanation:'هائل'}],
+    grammar:[{question:'ما إعراب "البيتُ" في: البيتُ كبير؟',tr:'İşletenin konumu?',options:['مفعول به','حال','مبتدأ','خبر'],correct:2,explanation:'مبتدأ مرفوع'},{question:'جمع المذكر السالم لـ "معلم"؟',tr:'Öğretmenin çoğulu?',options:['معلمات','معلمون','معلمي','تعليم'],correct:1,explanation:'معلمون'},{question:'الفعل في "ذهب الطالبُ"؟',tr:'Fiil hangisi?',options:['الطالب','ذهب','الطالبُ ذهب','لا فعل'],correct:1,explanation:'ذهب: فعل ماضٍ'},{question:'أيّ الجملة فيها فعل مضارع؟',tr:'Hangi cümlede geniş zaman var?',options:['ذهب أحمد','يكتب الطالب','كتبَ علي','المدرسة كبيرة'],correct:1,explanation:'يكتب: مضارع'},{question:'ما الاسم الموصول للجمع؟',tr:'Çoğul için ad bağlacı?',options:['الذي','التي','الذين','ذا'],correct:2,explanation:'الذين'}],
+    proverbs:[{question:'أكمل: من صبر...',tr:'Kim sabrederse...',options:['نجح','ظفر','انتصر','فاز'],correct:1,explanation:'من صبر ظفر'},{question:'من أكثر المثل: العقل زينة...',tr:'Devamı?',options:['المال','الجمال','الإنسان','الحياة'],correct:0,explanation:'العقل زينة المال'},{question:'أكمل: الصديق وقت...',tr:'Dost ihtiyaçta belli olur?',options:['الفرح','الحاجة','الضيق','الغنى'],correct:2,explanation:'الصديق وقت الضيق'},{question:'ما معنى: العجلة من الشيطان؟',tr:'Acelecilik şeytandan?',options:['الصبر جيد','التسرع سيء','الشيطان سريع','العجلة مفيدة'],correct:1,explanation:'التسرع في الأمور مذموم'},{question:'أكمل: كل مجتهد...',tr:'Devamı?',options:['ينجح','يفوز','يتعب','مصيب'],correct:3,explanation:'كل مجتهد مصيب'}],
+    riddles:[{question:'ما شيء يسبق كل شيء؟',tr:'Her şeyden önce gelen?',options:['الماء','الهواء','حرف الشين','حرف الألف'],correct:3,explanation:'الألف: تسبق بقية الحروف أبجدياً'},{question:'كلمة من 3 حروف تحتها 4 بحار؟',tr:'3 harfli altında 4 deniz?',options:['نهر','نيل','خليج','جبل'],correct:1,explanation:'النيل: ن-ي-ل (حروفه 3 والنيل يمر بـ4 دول)'},{question:'ما الذي يمشي على رأسه؟',tr:'Başı üzerinde yürüyen?',options:['الثعبان','المسمار','الحذاء','العقرب'],correct:1,explanation:'المسمار يُدق برأسه'},{question:'أكثر ما تسمعه ولا تراه؟',tr:'Duydun ama göremezsin?',options:['الريح','الصوت','الفكر','النوم'],correct:1,explanation:'الصوت تسمعه دون أن تراه'},{question:'ماذا تقول إذا رأيت أسداً؟',tr:'Aslan görünce ne dersin?',options:['مرحبا','الله أكبر','أعوذ بالله','الحمدلله'],correct:2,explanation:'أعوذ بالله من الأسد (مزحة لغوية)'}]
+  };
+  return F[cat]||F['religion'];
+}
+
+// ═══════════════════════════════════════════
+// TIMERS & GAME CONTROLS
+// ═══════════════════════════════════════════
+function tick(){
+  clearInterval(TI);S.tl=20;S.ans=false;
+  TI=setInterval(function(){
+    S.tl--;var td=g('td');
+    if(td){td.textContent=S.tl;td.style.color=S.tl<=5?'var(--red)':S.tl<=10?'var(--orange)':'var(--gold)';}
+    if(S.tl<=0){clearInterval(TI);if(!S.ans){if(S.tab==='playing')tOut();else ctOut();}}
+  },1000);
+}
+function tOut(){S.ans=true;var q=S.qs[S.qi];HL(-1,q.correct);doFB(false,q,'⏰ ');NBs();}
+function ctOut(){S.ans=true;var q=COMP.qs[COMP.qi];HL(-1,q.correct);doFB(false,q,'⏰ ');showQR_fb(false,q);NBC();}
+function pick(i){
+  if(S.ans)return;clearInterval(TI);S.ans=true;
+  var q=S.qs[S.qi],ok=i===q.correct;
+  if(ok){S.score+=20+Math.floor(S.tl/2);S.ok++;}
+  HL(i,q.correct);doFB(ok,q,'');NBs();UH();
+}
+function cpick(i){
+  if(S.ans)return;clearInterval(TI);S.ans=true;
+  var q=COMP.qs[COMP.qi],ok=i===q.correct;
+  if(ok){COMP.sc[COMP.cur]+=20+Math.floor(S.tl/2);COMP.okC[COMP.cur]=(COMP.okC[COMP.cur]||0)+1;}
+  GRP[COMP.grps[COMP.cur]].played++;GRP[COMP.grps[COMP.cur]].s=COMP.sc[COMP.cur];saveGrp();
+  HL(i,q.correct);doFB(ok,q,'');showQR_fb(ok,q);NBC();UH();
+}
+function HL(sel,cor){
+  for(var i=0;i<4;i++){
+    var b=g('o'+i);if(!b)continue;
+    if(i===cor){b.style.background='#0F3A20';b.style.borderColor='var(--green)';b.style.color='#5FCF8A';}
+    else if(i===sel&&sel!==cor){b.style.background='#3A0F10';b.style.borderColor='var(--red)';b.style.color='#F07070';}
+    else b.style.opacity='0.35';
+  }
+}
+function doFB(ok,q,pfx){
+  var el=g('fb');if(!el)return;
+  el.style.display='block';el.style.background=ok?'#0F3020':'#30100F';el.style.borderRight='3px solid '+(ok?'var(--green)':'var(--red)');
+  el.innerHTML='<strong style="color:'+(ok?'#5FCF8A':'#F07070')+'">'+pfx+rnd(ok?ER:EW)+'</strong><br>'+
+  '<span style="font-size:13px">'+q.explanation+'</span>'+(q.tr?'<div class="tr">'+q.tr+'</div>':'');
+}
+function showQR_fb(ok,q){
+  var el=g('qres');if(!el)return;el.style.display='block';
+  var allSc=[];for(var i=0;i<COMP.grps.length;i++)allSc.push({n:GRP[COMP.grps[i]].n,c:GRP[COMP.grps[i]].c,sc:COMP.sc[i],ok:COMP.okC[i]||0,tot:COMP.qi+1});
+  allSc.sort(function(a,b){return b.sc-a.sc;});var maxSc=allSc[0].sc||1;var medals=['🥇','🥈','🥉'];var motiv=ok?rnd(MOTIV_OK):rnd(MOTIV_WR);
+  var h='<div style="background:var(--bg-page);border-radius:12px;padding:13px;margin-top:10px;border:1px solid var(--border)" class="pop">'+
+  '<div style="text-align:center;margin-bottom:10px"><div style="font-size:18px;margin-bottom:4px">'+(ok?'🎯':'📚')+'</div>'+
+  '<div style="font-size:13px;font-weight:700;color:'+(ok?'var(--gold)':'#DDE6FF')+'">'+motiv+'</div></div>'+
+  '<div style="font-size:11px;color:var(--gold);font-weight:700;margin-bottom:8px">📊 الترتيب — Sıralama</div>';
+  for(var i=0;i<allSc.length;i++){
+    var grp=allSc[i];var bw=maxSc>0?Math.round((grp.sc/maxSc)*100):0;var pct=grp.tot>0?Math.round((grp.ok/grp.tot)*100):0;
+    h+='<div style="margin-bottom:9px'+(i===0?';background:#0F2A10;border-radius:8px;padding:8px;border:1px solid #2A5A2A':'')+'">'+'<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">'+
+    '<span style="font-size:14px">'+(medals[i]||'•')+'</span>'+
+    '<div style="width:22px;height:22px;border-radius:50%;background:'+grp.c+';display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0">'+grp.n[0]+'</div>'+
+    '<div style="flex:1;font-size:13px;font-weight:700">'+grp.n+(i===0?' 👑':'')+' <span style="font-size:10px;color:var(--text2)">'+pct+'%</span></div>'+
+    '<div style="font-size:15px;font-weight:700;color:var(--gold)">'+grp.sc+'</div></div>'+
+    '<div style="background:var(--bg-card);border-radius:100px;height:5px;overflow:hidden">'+
+    '<div style="background:'+grp.c+';height:100%;width:'+bw+'%;border-radius:100px;transition:.7s ease"></div></div></div>';
+  }
+  el.innerHTML=h+'</div>';
+}
+function NBs(){var b=g('nb');if(!b)return;b.style.display='block';b.textContent=S.qi<S.qs.length-1?'التالي ←':'النتائج';}
+function NBC(){
+  var b=g('nb');if(!b)return;b.style.display='block';
+  if(COMP.qi<COMP.qs.length-1){var ni=COMP.grps[(COMP.cur+1)%COMP.grps.length];b.textContent='▶ دور '+GRP[ni].n;}
+  else b.textContent='🏆 النتائج النهائية';
+}
+function nxt(){clearInterval(TI);S.qi++;if(S.qi>=S.qs.length)show('results');else show('playing');}
+function cnxt(){
+  clearInterval(TI);if(COMP.qi>=COMP.qs.length-1){show('compres');return;}
+  COMP.qi++;COMP.cur=(COMP.cur+1)%COMP.grps.length;S.ans=false;S.tab='compplay';show('compplay');
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+// Handle QR code scan (if opened with code in hash)
+(function(){
+  try{
+    var h=window.location.hash||'';
+    var code='';
+    // Format: #join:123456
+    if(h.indexOf('join:')>=0){
+      var parts=h.split(':');
+      code=SEC.sanitizeCode(parts[1]||'');
+    } else {
+      code=SEC.sanitizeCode(h.replace('#',''));
+    }
+    if(code.length===6){
+      P.code=code;
+      // Auto-navigate to join screen
+      setTimeout(function(){
+        loadGrp();
+        var nav=g('nav');if(nav)nav.style.display='block';
+        GT('live');
+        setTimeout(function(){
+          show('player_join');
+          // Auto-fill name if already set
+          var pjn=g('pjn');
+          if(pjn&&S.name)pjn.value=S.name;
+          var pjc=g('pjc');
+          if(pjc){pjc.value=code;pjc.style.color='var(--green)';}
+          // Show welcome message
+          var pjerr=g('pjerr');
+          if(pjerr){pjerr.style.color='var(--green)';pjerr.textContent='✓ تم استيراد الكود '+code+' — أدخل اسمك واضغط انضم';}
+        },200);
+      },500);
+    }
+  }catch(e){}
+})();
+
+
+// ── THEME TOGGLE ─────────────────────────────────────────────────
+var _theme='light';
+function toggleTheme(){
+  _theme=_theme==='light'?'dark':'light';
+  applyTheme(_theme);
+  try{localStorage.setItem('lg_theme',_theme);}catch(e){}
+}
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'');
+  var btn=g('themeBtn');
+  if(btn)btn.textContent=t==='dark'?'☀️':'🌙';
+  _theme=t;
+}
+function initTheme(){
+  var saved='light';
+  try{saved=localStorage.getItem('lg_theme')||'light';}catch(e){}
+  // Also respect OS preference if no saved pref
+  if(!localStorage.getItem('lg_theme')&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){saved='dark';}
+  applyTheme(saved);
+}
+
+
+// ════════════════════════════════════════════
+// PIN LOCK
+// ════════════════════════════════════════════
+var _pinInput='';
+var _pinAttempts=0;
+var _pinLocked=false;
+var _pinLockUntil=0;
+
+// PIN hash — SHA-256 of access code
+var _PIN_HASH='3052c83f1a40e0c48bceb166e667b16a0b0e4a5e924229dc3babf3b9da425a71';
+
+function _sha256Simple(str){
+  // Simple hash for PIN comparison using SubtleCrypto
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str))
+    .then(function(buf){
+      return Array.from(new Uint8Array(buf))
+        .map(function(b){return('00'+b.toString(16)).slice(-2);}).join('');
+    });
+}
+
+function pinPress(d){
+  if(_pinLocked){
+    var rem=Math.ceil((_pinLockUntil-Date.now())/1000);
+    if(Date.now()<_pinLockUntil){
+      showPinErr('محاول محظور — انتظر '+rem+' ثانية');return;
+    } else {_pinLocked=false;_pinAttempts=0;}
+  }
+  if(_pinInput.length>=4)return;
+  _pinInput+=d;
+  updatePinDots();
+  if(_pinInput.length===4)checkPin();
+}
+
+function pinDel(){
+  if(_pinInput.length>0){
+    _pinInput=_pinInput.slice(0,-1);
+    updatePinDots();
+    clearPinErr();
+  }
+}
+
+function updatePinDots(){
+  for(var i=0;i<4;i++){
+    var dot=document.getElementById('pd'+i);
+    if(dot){
+      dot.className='pin-dot'+(i<_pinInput.length?' filled':'');
+    }
+  }
+}
+
+function checkPin(){
+  _sha256Simple(_pinInput).then(function(hash){
+    if(hash===_PIN_HASH){
+      // Correct PIN
+      var ov=document.getElementById('pin-overlay');
+      if(ov){ov.className='hide';setTimeout(function(){ov.style.display='none';},400);}
+      _pinInput='';
+      try{sessionStorage.setItem('lg_unlocked','1');}catch(e){}
+    } else {
+      // Wrong PIN
+      _pinAttempts++;
+      _pinInput='';
+      updatePinDots();
+      // Flash dots red
+      for(var i=0;i<4;i++){
+        var dot=document.getElementById('pd'+i);
+        if(dot)dot.className='pin-dot error';
+      }
+      setTimeout(function(){updatePinDots();},500);
+      if(_pinAttempts>=5){
+        _pinLocked=true;
+        _pinLockUntil=Date.now()+30000;
+        showPinErr('5 محاولات خاطئة — محظور 30 ثانية');
+      } else {
+        showPinErr('رمز خاطئ — '+(5-_pinAttempts)+' محاولات متبقية');
+      }
+    }
+  });
+}
+
+function showPinErr(msg){
+  var el=document.getElementById('pin-err');
+  if(el)el.textContent=msg;
+}
+function clearPinErr(){
+  var el=document.getElementById('pin-err');
+  if(el)el.textContent='';
+}
+
+function initPinLock(){
+  // Skip lock if already unlocked this session
+  try{
+    if(sessionStorage.getItem('lg_unlocked')==='1'){
+      var ov=document.getElementById('pin-overlay');
+      if(ov)ov.style.display='none';
+      return;
+    }
+  }catch(e){}
+  // Show the overlay (already visible)
+}
+
+// ── PIN CHANGE (from settings) ──────────────────────────
+function showChangePinModal(){
+  var m=g('mod');if(!m)return;
+  m.style.display='block';
+  m.innerHTML='<div class="modal-bg" onclick="if(event.target===this)cm()">'+
+  '<div class="modal pop" style="text-align:center;max-width:340px">'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">'+
+  '<div style="font-size:15px;font-weight:700;color:var(--text)">🔐 تغيير رمز الدخول</div>'+
+  '<button onclick="cm()" style="background:none;border:none;color:var(--text3);font-size:22px;cursor:pointer">×</button></div>'+
+  '<div style="font-size:13px;color:var(--text2);margin-bottom:14px">أدخل الرمز الجديد (4 أرقام)</div>'+
+  '<input id="newPin1" type="password" inputmode="numeric" maxlength="4" placeholder="الرمز الجديد" style="text-align:center;letter-spacing:8px;font-size:22px;margin-bottom:10px"/>'+
+  '<input id="newPin2" type="password" inputmode="numeric" maxlength="4" placeholder="تأكيد الرمز" style="text-align:center;letter-spacing:8px;font-size:22px;margin-bottom:14px"/>'+
+  '<div id="cpinErr" style="color:var(--red);font-size:12px;min-height:18px;margin-bottom:10px"></div>'+
+  '<button onclick="saveNewPin()" class="bgold">حفظ الرمز الجديد</button>'+
+  '<div style="font-size:11px;color:var(--text3);margin-top:10px">⚠️ احفظ الرمز — لا يمكن استعادته</div>'+
+  '</div></div>';
+}
+
+function saveNewPin(){
+  var p1=g('newPin1'),p2=g('newPin2'),err=g('cpinErr');
+  var v1=p1?p1.value.trim():'',v2=p2?p2.value.trim():'';
+  if(v1.length!==4||isNaN(v1)){if(err)err.textContent='الرمز يجب أن يكون 4 أرقام';return;}
+  if(v1!==v2){if(err)err.textContent='الرمزان غير متطابقين';return;}
+  _sha256Simple(v1).then(function(hash){
+    _PIN_HASH=hash;
+    toast('✓ تم تغيير رمز الدخول بنجاح');
+    cm();
+  });
+}
+
+
+function openInChrome(){
+  var url=location.href;
+  // Android: intent URL to open in Chrome
+  var intentUrl='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+  try{location.href=intentUrl;}catch(e){
+    // Fallback: copy URL and instruct
+    try{navigator.clipboard.writeText(url).then(function(){toast('تم نسخ الرابط — الصقه في Chrome');});}
+    catch(e2){toast('انسخ الرابط وافتحه في Chrome يدوياً');}
+  }
+}
+
+
+function shareGameUrl(){
+  var url=location.href.split('#')[0];
+  if(navigator.share){
+    navigator.share({title:'لُغَتِي — لعبة تعليمية',text:'انضم للعبة!',url:url})
+    .catch(function(){copyUrlFallback(url);});
+  } else {
+    copyUrlFallback(url);
+  }
+}
+function copyUrlFallback(url){
+  navigator.clipboard.writeText(url)
+    .then(function(){toast('✓ تم نسخ رابط اللعبة');})
+    .catch(function(){toast('الرابط: '+url);});
+}
+
+initTheme();
+initPinLock();
+show('welcome');
+</script>
+</body>
+</html>
